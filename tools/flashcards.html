@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free flashcards: make your own revision decks, flip the cards, mark what you know, and track your progress. Your cards are saved in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://learnora-ab2.pages.dev/tools/flashcards">
+<meta property="og:title" content="Flashcards | Learnora Tools">
+<meta property="og:description" content="Make revision flashcards, flip them to test yourself, and track what you know — saved in your browser, no account needed.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://learnora-ab2.pages.dev/tools/flashcards">
+<title>Flashcards | Learnora Tools</title>
+<link rel="stylesheet" href="/accessibility.css"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Flashcards","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"url":"https://learnora-ab2.pages.dev/tools/flashcards"}</script>
+<style>
+:root{--navy:#173b63;--teal:#117454;--ink:#263445;--muted:#66758a;--bg:#f4f7fb;--line:#e1e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Arial,Helvetica,sans-serif}a{color:var(--teal)}header,footer{background:#fff;padding:16px 20px;border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);border-bottom:0;text-align:center;color:var(--muted)}nav,main{max-width:900px;margin:auto}nav{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.brand{font-size:25px;font-weight:800;color:var(--navy);text-decoration:none}nav div{display:flex;gap:16px;flex-wrap:wrap}nav div a{text-decoration:none;color:var(--navy);font-weight:600}main{padding:30px 18px 55px}.crumb{font-size:14px;color:#4b596b;margin-bottom:17px}.hero,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:clamp(18px,4vw,28px);margin-bottom:20px}.hero{border-top:5px solid #117454}.tag{display:inline-block;background:#e8f6ed;color:#126239;border-radius:30px;padding:4px 12px;font-size:13px;font-weight:700}h1,h2,h3{color:var(--navy);line-height:1.3}h1{font-size:clamp(30px,5vw,42px);margin:12px 0}h2{font-size:23px;margin-top:0}.muted{color:var(--muted)}label{display:block;font-weight:700;margin:12px 0 4px}input,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;width:100%;max-width:420px}textarea{min-height:70px}button{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}button.secondary{background:#e7f2ef;color:var(--ink);margin-left:8px}button:disabled{opacity:.5;cursor:default}.fc-decks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.fc-deck{background:#e7f2ef;color:var(--ink);margin:0}.fc-deck.active{background:var(--teal);color:#fff}.fc-wrap{perspective:900px;margin:16px 0}.fc-card{position:relative;min-height:190px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s}.fc-card.flipped{transform:rotateY(180deg)}.fc-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;border:1px solid var(--line);border-radius:14px;background:#f7fafc;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:1.2rem;font-weight:700;color:var(--navy)}.fc-face.back{background:#e8f6ed;transform:rotateY(180deg);font-weight:400;font-size:1rem}.fc-hint{font-size:14px;color:var(--muted);text-align:center}li{margin:7px 0}
+</style>
+  <link rel="stylesheet" href="/learnora-design.css">
+</head>
+<body>
+<header><nav aria-label="Main navigation"><a class="brand" href="/"><img src="/favicon.svg" alt="Learnora" width="26" height="26" style="vertical-align:-6px;margin-right:7px">Learnora</a><div><a href="/">Home</a><a href="/#subjects">Subjects</a><a href="/tools/">Tools</a><a href="/about">About</a></div></nav></header>
+<main>
+<div class="crumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / Flashcards</div>
+<section class="hero"><span class="tag">STUDENT TOOL · REVISION</span><h1>Flashcards</h1><p>Test yourself with flashcards. Flip a card to see the answer, mark whether you knew it, and watch your progress grow. Start with the built-in Maths Terms deck — or make your own deck for any subject.</p><p class="muted">Free to use. Your decks are saved in this browser only — nothing is sent anywhere, and there is no account.</p></section>
+
+<section class="panel"><h2>Your decks</h2>
+<div class="fc-decks" id="fc-decks"></div>
+<form id="fc-new-deck">
+<label for="fc-deck-name">Make a new deck</label>
+<input type="text" id="fc-deck-name" placeholder="For example: Science vocabulary" autocomplete="off">
+<br><button type="submit">Create deck</button>
+<button type="button" class="secondary" id="fc-delete-deck">Delete this deck</button>
+</form>
+<p id="fc-deck-note" aria-live="polite"></p>
+</section>
+
+<section class="panel"><h2>Practise</h2>
+<p id="fc-progress" aria-live="polite"></p>
+<div class="fc-wrap"><div class="fc-card" id="fc-card" role="button" tabindex="0" aria-label="Flashcard. Activate to flip it."><div class="fc-face" id="fc-front">Loading…</div><div class="fc-face back" id="fc-back"></div></div></div>
+<p class="fc-hint">Tap the card (or the Flip button) to turn it over.</p>
+<button type="button" id="fc-flip">Flip card</button>
+<button type="button" class="secondary" id="fc-know">I know this ✓</button>
+<button type="button" class="secondary" id="fc-learning">Still learning</button>
+<button type="button" class="secondary" id="fc-next">Next card</button>
+<button type="button" class="secondary" id="fc-shuffle">Shuffle</button>
+<button type="button" class="secondary" id="fc-reset">Start this deck again</button>
+</section>
+
+<section class="panel"><h2>Add a card to this deck</h2>
+<form id="fc-add-card">
+<label for="fc-new-front">Front — the question or word</label>
+<input type="text" id="fc-new-front" placeholder="For example: What is a numerator?" autocomplete="off">
+<label for="fc-new-back">Back — the answer</label>
+<textarea id="fc-new-back" placeholder="For example: The top number of a fraction."></textarea>
+<br><button type="submit">Add card</button>
+</form>
+<p id="fc-add-note" aria-live="polite"></p>
+</section>
+
+<section class="panel"><h2>How to revise with flashcards</h2><ul>
+<li><strong>Try before you flip.</strong> Say the answer in your head (or out loud) before turning the card over — that is what makes the memory stick.</li>
+<li><strong>Be honest.</strong> Mark “Still learning” when you were not sure. Those cards come back around, so you practise what you need most.</li>
+<li><strong>Short sessions, often.</strong> Ten minutes a day beats one long session before a test.</li>
+<li><strong>Make your own cards.</strong> Writing a card in your own words is itself good revision.</li>
+</ul></section>
+
+<section class="panel"><h2>Learn the idea first</h2><p>Flashcards work best for words and facts. These lessons are full of them:</p><ul>
+<li><a href="/english/grade-6-8/vocabulary-context-clues-prefixes-suffixes-roots">Vocabulary: Context Clues, Prefixes, Suffixes and Roots</a> — English</li>
+<li><a href="/english/grade-6-8/parts-of-speech">Parts of Speech</a> — English</li>
+<li><a href="/science/grade-7/introduction-to-cells">Introduction to Cells</a> — Science</li>
+</ul><p><a href="/tools/">All tools</a> · <a href="/">Learnora home</a></p></section>
+</main>
+<footer><strong>Learnora</strong><br>Learn Better. Practice Smarter.<br><a href="/">Home</a> · <a href="/about">About</a> · <a href="/editorial-policy">Editorial Policy</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a></footer>
+<script src="/scripts/tools/flashcards.js" defer></script>
+</body></html>

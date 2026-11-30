@@ -7,7 +7,13 @@ const engine = require("./quiz-engine.js");
 const banks = [
   require("./quiz-banks/math-grade-8-exponents-powers-and-scientific-notation-bank.js"),
   require("./quiz-banks/math-grade-7-two-step-equations-bank.js"),
-  require("./quiz-banks/english-grade-6-8-parts-of-speech-bank.js")
+  require("./quiz-banks/english-grade-6-8-parts-of-speech-bank.js"),
+  require("./quiz-banks/math-grade-6-understanding-fractions-bank.js"),
+  require("./quiz-banks/math-grade-6-equivalent-fractions-bank.js"),
+  require("./quiz-banks/math-grade-6-adding-subtracting-fractions-bank.js"),
+  require("./quiz-banks/math-grade-6-multiplying-dividing-fractions-bank.js"),
+  require("./quiz-banks/math-grade-6-understanding-decimals-bank.js"),
+  require("./quiz-banks/math-grade-6-understanding-percentages-bank.js")
 ];
 
 let failures = 0;

@@ -447,6 +447,8 @@
     .subject-card.computing { background: #eaf1ff; }
     .subject-card.ai { background: #f1edff; }
     .subject-card.finance { background: #fff5df; }
+    .subject-card.geography { background: #e6f4f8; }
+    .subject-card.study { background: #fdeef3; }
 
     .subject-icon {
       width: 54px;
@@ -1053,16 +1055,203 @@
         transition-duration: .01ms !important;
       }
     }
+
+    /* ---------- Homepage refresh — Wave 14 ----------
+       Appended after the original rules, so these win on ties.
+       Same content and links, new look: deep navy hero, gold
+       accents, white subject cards with coloured top rules. */
+
+    .nav-links .nav-cta {
+      color: var(--ink);
+      background: var(--gold);
+      box-shadow: 0 8px 18px rgba(241, 189, 104, .35);
+    }
+
+    .nav-links .nav-cta:hover {
+      color: var(--ink);
+      background: #e8aa3e;
+    }
+
+    .hero {
+      padding: 84px 0 88px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(242, 181, 68, .22), transparent 26%),
+        radial-gradient(circle at 8% 95%, rgba(10, 106, 108, .55), transparent 42%),
+        linear-gradient(125deg, #0e2a44 0%, #173b63 58%, #0a6a6c 135%);
+      color: #ffffff;
+    }
+
+    .eyebrow { color: var(--gold); }
+    .eyebrow::before { background: var(--gold); }
+
+    .hero h1 { color: #ffffff; }
+    .hero h1 .highlight { color: var(--gold); }
+
+    .hero-copy { color: rgba(255, 255, 255, .86); }
+    .hero-note { color: rgba(255, 255, 255, .66); }
+
+    .btn-secondary {
+      color: #ffffff;
+      background: rgba(255, 255, 255, .1);
+      border-color: rgba(255, 255, 255, .35);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, .18);
+      box-shadow: none;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 12px 30px;
+      flex-wrap: wrap;
+      margin: 32px 0 6px;
+    }
+
+    .hero-stat strong {
+      display: block;
+      color: var(--gold);
+      font-size: 1.7rem;
+      font-weight: 850;
+      letter-spacing: -1px;
+      line-height: 1.1;
+    }
+
+    .hero-stat span {
+      color: rgba(255, 255, 255, .72);
+      font-size: .82rem;
+      font-weight: 650;
+    }
+
+    .visual-orbit { border-color: rgba(242, 181, 68, .45); }
+
+    .study-board { box-shadow: 0 30px 70px rgba(0, 0, 0, .35); }
+
+    /* Chips and mini-stats sit on white/cream cards inside the dark
+       hero, so they must keep dark text (they inherit white otherwise). */
+    .float-chip {
+      color: var(--ink);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
+    }
+
+    .mini-stat strong { color: var(--ink); }
+
+    .trust-strip {
+      background: #ffffff;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .trust-item { color: var(--ink-soft); }
+
+    .section-head h2::after {
+      content: "";
+      display: block;
+      width: 46px;
+      height: 4px;
+      margin: 14px auto 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+    }
+
+    .subject-card {
+      background: #ffffff;
+      border-top: 3px solid var(--line);
+    }
+
+    /* Per-subject tints beat a plain .subject-card rule, so the
+       white background must be set per subject too. */
+    .subject-card.math,
+    .subject-card.english,
+    .subject-card.science,
+    .subject-card.computing,
+    .subject-card.ai,
+    .subject-card.finance,
+    .subject-card.geography,
+    .subject-card.study {
+      background: #ffffff;
+    }
+
+    .subject-card.math { border-top-color: #117454; }
+    .subject-card.english { border-top-color: #6b5ce7; }
+    .subject-card.science { border-top-color: #e07a4f; }
+    .subject-card.computing { border-top-color: #3765a8; }
+    .subject-card.ai { border-top-color: #7a5af8; }
+    .subject-card.finance { border-top-color: #d99b28; }
+    .subject-card.geography { border-top-color: #0e7490; }
+    .subject-card.study { border-top-color: #d14d7a; }
+
+    .subject-card.math .subject-icon { background: #e8f5ef; }
+    .subject-card.english .subject-icon { background: #efecfd; }
+    .subject-card.science .subject-icon { background: #fff0e4; }
+    .subject-card.computing .subject-icon { background: #eaf1ff; }
+    .subject-card.ai .subject-icon { background: #f1edff; }
+    .subject-card.finance .subject-icon { background: #fff5df; }
+    .subject-card.geography .subject-icon { background: #e6f4f8; }
+    .subject-card.study .subject-icon { background: #fdeef3; }
+
+    .subject-card:hover { border-color: var(--teal); }
+
+    .grade-card { box-shadow: 0 6px 18px rgba(16, 43, 63, .05); }
+    .grade-number { color: #b97f16; }
+
+    .resource-card {
+      border-top: 3px solid var(--line);
+      box-shadow: 0 6px 18px rgba(16, 43, 63, .04);
+    }
+
+    .resource-card[data-subject="math"] { border-top-color: #117454; }
+    .resource-card[data-subject="english"] { border-top-color: #6b5ce7; }
+    .resource-card[data-subject="science"] { border-top-color: #e07a4f; }
+    .resource-card[data-subject="computer-science"] { border-top-color: #3765a8; }
+    .resource-card[data-subject="ai-literacy"] { border-top-color: #7a5af8; }
+    .resource-card[data-subject="financial-literacy"] { border-top-color: #d99b28; }
+
+    .resource-card:hover { border-color: var(--teal); }
+
+    .featured {
+      background: linear-gradient(130deg, #0e2a44 0%, #173b63 55%, #0a6a6c 130%);
+      box-shadow: 0 25px 60px rgba(16, 43, 63, .22);
+    }
+
+    .featured-art {
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .3), transparent 20%),
+        linear-gradient(135deg, #c98f2e, #0a6a6c);
+    }
+
+    .featured-copy .btn {
+      color: var(--ink);
+      background: var(--gold);
+    }
+
+    .quiz-shell { box-shadow: 0 22px 50px rgba(16, 43, 63, .12); }
+
+    .progress-fill {
+      background: linear-gradient(90deg, var(--teal), #0a6a6c 60%, var(--gold));
+    }
+
+    .about-visual { background: linear-gradient(145deg, #173b63, #0a6a6c); }
+
+    .about-symbol {
+      background: rgba(255, 255, 255, .12);
+      color: var(--gold);
+      border-color: rgba(242, 181, 68, .4);
+    }
+
+    .site-footer { border-top: 3px solid var(--gold); }
+    .footer-links a:hover { color: var(--gold); }
   </style>
   <link rel="stylesheet" href="/accessibility.css">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://learnora-ab2.pages.dev/#organization","name":"Learnora","url":"https://learnora-ab2.pages.dev/","logo":{"@type":"ImageObject","url":"https://learnora-ab2.pages.dev/favicon.svg","width":512,"height":512}},{"@type":"WebSite","@id":"https://learnora-ab2.pages.dev/#website","name":"Learnora","url":"https://learnora-ab2.pages.dev/","inLanguage":"en","description":"Learnora helps students learn better with clear study notes, practical worksheets and interactive quizzes for Grades 6, 7 and 8.","publisher":{"@id":"https://learnora-ab2.pages.dev/#organization"}}]}</script>
+  <link rel="stylesheet" href="/learnora-design.css">
 </head>
-<body>
+<body class="home">
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="#home">
-        <span class="brand-mark">L</span>
+        <img class="brand-mark" src="/favicon.svg" alt="" width="39" height="39">
         <span>Learn<span>ora</span></span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
@@ -1081,17 +1270,24 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">A smarter way to study</p>
-          <h1>Small steps.<br><span class="highlight">Big learning.</span></h1>
+          <p class="eyebrow">Free lessons, quizzes &amp; tools · Grades 6–8</p>
+          <h1>Understand it.<br>Practise it.<br><span class="highlight">Remember it.</span></h1>
           <p class="hero-copy">
-            Make learning feel simpler. Explore clear explanations,
-            practise what you learn, and build confidence one lesson at a time.
+            118 in-depth lessons, 10 free tools and quizzes that are
+            different every time. Clear explanations, worked examples and
+            printable worksheets — free, with no account needed.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#resources">Explore learning resources <span aria-hidden="true">→</span></a>
+            <a class="btn btn-primary" href="#resources">Start learning <span aria-hidden="true">→</span></a>
             <a class="btn btn-secondary" href="#quiz">Try a quick quiz</a>
           </div>
-          <p class="hero-note">Study notes · Practice worksheets · Interactive quizzes</p>
+          <div class="hero-stats" aria-label="Learnora at a glance">
+            <div class="hero-stat"><strong>118</strong><span>in-depth lessons</span></div>
+            <div class="hero-stat"><strong>10</strong><span>free tools</span></div>
+            <div class="hero-stat"><strong>8</strong><span>subjects</span></div>
+            <div class="hero-stat"><strong>6–8</strong><span>grades covered</span></div>
+          </div>
+          <p class="hero-note">Free forever · No sign-up · Learn at your pace</p>
         </div>
 
         <div class="hero-visual" aria-label="Illustration of a study card showing a fraction example">
@@ -1147,7 +1343,7 @@
             <span class="subject-arrow" aria-hidden="true">↗</span>
             <div class="subject-icon" aria-hidden="true">📖</div>
             <h3>English</h3>
-            <p>Build grammar, reading, writing and vocabulary skills with clear lessons, examples and practice.</p>
+            <p>Build grammar, reading, writing and vocabulary skills with clear lessons, examples and practice. New Writing path: formal letters and essays.</p>
           </a>
           <a class="subject-card science subject-card-link" href="/science/">
             <span class="subject-arrow" aria-hidden="true">↗</span>
@@ -1159,19 +1355,31 @@
             <span class="subject-arrow" aria-hidden="true">↗</span>
             <div class="subject-icon" aria-hidden="true">💻</div>
             <h3>Computer Science</h3>
-            <p>Learn algorithms, coding logic, Python foundations, web basics and digital safety.</p>
+            <p>Learn algorithms, coding logic, Python foundations, web basics and digital safety. New paths: Python Projects and Data &amp; Spreadsheets.</p>
           </a>
           <a class="subject-card ai subject-card-link" href="/ai-literacy/">
             <span class="subject-arrow" aria-hidden="true">↗</span>
             <div class="subject-icon" aria-hidden="true">🤖</div>
             <h3>AI Literacy</h3>
-            <p>Understand how AI works, check AI answers critically and use digital tools responsibly.</p>
+            <p>Understand how AI works, check AI answers critically and use digital tools responsibly. New: AI for Students.</p>
           </a>
           <a class="subject-card finance subject-card-link" href="/financial-literacy/">
             <span class="subject-arrow" aria-hidden="true">↗</span>
             <div class="subject-icon" aria-hidden="true">💡</div>
             <h3>Financial Literacy</h3>
             <p>Practise budgeting, saving, smart spending, percentages and everyday money decisions.</p>
+          </a>
+          <a class="subject-card geography subject-card-link" href="/geography/">
+            <span class="subject-arrow" aria-hidden="true">↗</span>
+            <div class="subject-icon" aria-hidden="true">🌍</div>
+            <h3>Geography</h3>
+            <p>Read maps, find places with latitude and longitude, and explore the world's climate zones.</p>
+          </a>
+          <a class="subject-card study subject-card-link" href="/study-skills/">
+            <span class="subject-arrow" aria-hidden="true">↗</span>
+            <div class="subject-icon" aria-hidden="true">📝</div>
+            <h3>Study Skills</h3>
+            <p>Revise smarter with spaced practice, flashcards, timetables, note-taking and exam technique.</p>
           </a>
         </div>
       </div>
@@ -1260,6 +1468,46 @@
             <p>Shade parts of a bar to see a fraction, with its decimal, percentage and simplest form beside it.</p>
             <div class="resource-meta"><span>Student tool</span><span>·</span><span>Maths</span></div>
             <a class="resource-link" href="/tools/fraction-visualiser">Open tool <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="resource-card" data-subject="english">
+            <div class="resource-top">
+              <span class="resource-icon" aria-hidden="true">▤</span>
+              <span class="resource-tag ready">Available now</span>
+            </div>
+            <h3>Flashcards</h3>
+            <p>Make your own revision decks, flip the cards to test yourself, and track what you know — saved in your browser.</p>
+            <div class="resource-meta"><span>Student tool</span><span>·</span><span>Revision</span></div>
+            <a class="resource-link" href="/tools/flashcards">Open tool <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="resource-card" data-subject="math">
+            <div class="resource-top">
+              <span class="resource-icon" aria-hidden="true">↗</span>
+              <span class="resource-tag ready">Available now</span>
+            </div>
+            <h3>Graph Plotter</h3>
+            <p>Draw y = f(x) on a labelled graph — lines, curves and sine waves, or type your own function — with zoom and pan.</p>
+            <div class="resource-meta"><span>Student tool</span><span>·</span><span>Maths</span></div>
+            <a class="resource-link" href="/tools/graph-plotter">Open tool <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="resource-card" data-subject="english">
+            <div class="resource-top">
+              <span class="resource-icon" aria-hidden="true">¶</span>
+              <span class="resource-tag ready">Available now</span>
+            </div>
+            <h3>Word Counter</h3>
+            <p>Count words, characters, sentences and paragraphs as you type, with reading time and your most-used words.</p>
+            <div class="resource-meta"><span>Student tool</span><span>·</span><span>English</span></div>
+            <a class="resource-link" href="/tools/word-counter">Open tool <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="resource-card" data-subject="financial-literacy">
+            <div class="resource-top">
+              <span class="resource-icon" aria-hidden="true">$</span>
+              <span class="resource-tag ready">Available now</span>
+            </div>
+            <h3>Discount and Tip Calculator</h3>
+            <p>Work out a sale price after a discount, or a tip on a bill — and split it fairly between friends, with every step shown.</p>
+            <div class="resource-meta"><span>Daily-life tool</span><span>·</span><span>Money</span></div>
+            <a class="resource-link" href="/tools/discount-tip-calculator">Open tool <span aria-hidden="true">→</span></a>
           </article>
         </div>
 
@@ -1585,24 +1833,6 @@
             <div class="resource-meta"><span>Financial Literacy</span><span>·</span><span>Grades 6–8</span></div>
             <a class="resource-link" href="/financial-literacy/budgeting">Open lesson <span aria-hidden="true">→</span></a>
           </article>
-        </div>
-        <p class="no-results" id="no-results" role="status">No matching topics found. Try another search or subject filter.</p>
-      </div>
-    </section>    <section class="section section-white">
-      <div class="container">
-        <div class="featured">
-          <div class="featured-art" aria-hidden="true">
-            <div class="featured-art-inner">
-              <strong>¾</strong>
-              <span>Fractions made easier</span>
-            </div>
-          </div>
-          <div class="featured-copy">
-            <p class="section-kicker">Featured lesson</p>
-            <h2>Start with fractions. Build your confidence.</h2>
-            <p>Explore our available Grade 6 mathematics lesson, with explanations, worked examples, practice questions and a printable worksheet.</p>
-            <a class="btn" href="/math/grade-6/understanding-fractions">Explore the lesson <span aria-hidden="true">→</span></a>
-          </div>
           <article class="resource-card" data-subject="english">
             <div class="resource-top"><span class="resource-icon" aria-hidden="true">Aa</span><span class="resource-tag ready">Available now</span></div>
             <h3>Sentence Types and Structure</h3>
@@ -1631,6 +1861,24 @@
             <div class="resource-meta"><span>Science</span><span>·</span><span>Grade 7</span></div>
             <a class="resource-link" href="/science/grade-7/ecosystems-and-food-chains">Open lesson <span aria-hidden="true">→</span></a>
           </article>
+        </div>
+        <p class="no-results" id="no-results" role="status">No matching topics found. Try another search or subject filter.</p>
+      </div>
+    </section>    <section class="section section-white">
+      <div class="container">
+        <div class="featured">
+          <div class="featured-art" aria-hidden="true">
+            <div class="featured-art-inner">
+              <strong>¾</strong>
+              <span>Fractions made easier</span>
+            </div>
+          </div>
+          <div class="featured-copy">
+            <p class="section-kicker">Featured lesson</p>
+            <h2>Start with fractions. Build your confidence.</h2>
+            <p>Explore our available Grade 6 mathematics lesson, with explanations, worked examples, practice questions and a printable worksheet.</p>
+            <a class="btn" href="/math/grade-6/understanding-fractions">Explore the lesson <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -1713,7 +1961,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="brand" href="#home">
-            <span class="brand-mark">L</span>
+            <img class="brand-mark" src="/favicon.svg" alt="" width="39" height="39">
             <span>Learn<span>ora</span></span>
           </a>
           <p>Learn Better. Practice Smarter. Helpful learning resources, one topic at a time.</p>

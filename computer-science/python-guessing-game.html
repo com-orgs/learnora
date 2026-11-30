@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173B63">
+<meta name="description" content="Learn how to make a guessing game in Python: pick a secret number, loop your guesses, get too high and too low hints, test it, and win within 10 tries.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://learnora-ab2.pages.dev/computer-science/python-guessing-game">
+<meta property="og:title" content="Make a Number Guessing Game in Python | Learnora">
+<meta property="og:description" content="Build a complete number guessing game in Python with random numbers, a while loop, too high and too low hints, and a 10-guess limit.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://learnora-ab2.pages.dev/computer-science/python-guessing-game">
+<title>Make a Number Guessing Game in Python | Computer Science | Learnora</title>
+<style>
+:root{--navy:#173b63;--teal:#117454;--teal-light:#e9f6f0;--ink:#263445;--muted:#536575;--bg:#f4f7fb;--line:#e1e8f0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Arial,Helvetica,sans-serif}a{color:var(--teal)}
+header,footer{background:#fff;border-bottom:1px solid var(--line);padding:15px 20px}footer{border-top:1px solid var(--line);border-bottom:0;text-align:center;color:var(--muted)}
+.nav{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.brand{color:var(--navy);font-size:25px;font-weight:800;text-decoration:none}.nav-links{display:flex;gap:16px;flex-wrap:wrap}.nav-links a{text-decoration:none;color:var(--navy);font-weight:600}
+main{max-width:900px;margin:35px auto;padding:0 18px}.breadcrumb{color:var(--muted);font-size:14px;margin-bottom:20px}.breadcrumb a{text-decoration:underline;text-underline-offset:2px}
+.hero,.section{background:#fff;border:1px solid var(--line);border-radius:15px;padding:clamp(19px,4vw,26px);margin-bottom:22px}.hero{border-top:5px solid var(--teal)}.tag{display:inline-block;background:var(--teal-light);color:#116548;border-radius:30px;padding:4px 12px;font-size:13px;font-weight:700}
+h1,h2,h3{color:var(--navy);line-height:1.3}h1{font-size:clamp(30px,5vw,42px);margin:13px 0}h2{font-size:25px;margin-top:0}h3{font-size:19px}.muted{color:var(--muted)}li{margin:7px 0}
+.example{border-left:4px solid var(--teal);padding:13px 17px;background:#f3faf7;border-radius:7px;margin:15px 0}.mistake{background:#fff8e9;border-left:4px solid #d99b28;padding:13px 16px;border-radius:7px;margin:12px 0}
+.math-step{display:grid;grid-template-columns:minmax(105px,150px) 1fr;gap:12px;padding:10px 13px;margin:8px 0;background:#f1f6fb;border-radius:8px}.math-step strong{color:var(--navy)}.equation{font-size:1.15rem;font-weight:750;letter-spacing:.2px}
+table{width:100%;border-collapse:collapse;margin:15px 0}th,td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f1f6fb;color:var(--navy)}
+button{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:11px 17px;font-weight:700;font-size:15px;cursor:pointer}button:hover{filter:brightness(.93)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #78aef0;outline-offset:3px}
+.quiz-question{padding:18px 0;border-bottom:1px solid var(--line)}.quiz-question label{display:block;margin:8px 0;padding:8px 12px;border-radius:7px;cursor:pointer}.quiz-question label:hover{background:#f2f6fa}.quiz-question input{margin-right:8px}
+.quiz-feedback{margin-top:12px;padding:11px 13px;border-radius:8px;font-size:14px}.quiz-feedback.correct{background:#e8f6ed;color:#126239}.quiz-feedback.incorrect{background:#fff0f0;color:#a32828}.quiz-feedback.unanswered{background:#fff8e9;color:#79551b}
+#quiz-result{display:none;background:#f1f6fb;border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:20px;text-align:center}.score-number{font-size:38px;font-weight:800;color:var(--navy)}.progress-track{height:12px;background:#dfe7ef;border-radius:20px;overflow:hidden;margin:14px 0}.progress-fill{height:100%;width:0;background:var(--teal);transition:width .3s}
+.worksheet{background:#fff;border:2px dashed #aab8c8;padding:22px;border-radius:10px}.write-line{display:block;border-bottom:1px solid #9aa8b8;height:25px}
+@media(max-width:600px){.nav{align-items:flex-start}.nav-links{width:100%;gap:12px}.math-step{grid-template-columns:1fr;gap:3px}table{font-size:14px}th,td{padding:8px}}
+@media print{header,footer,.no-print,.breadcrumb{display:none!important}body{background:#fff}main{margin:0 auto;max-width:100%}.hero,.section{box-shadow:none}.worksheet{border:0}}
+
+fieldset.question,fieldset.quiz-question{border:0;min-width:0}
+fieldset.question>legend,fieldset.quiz-question>legend{display:block;width:100%;font-weight:700;margin:0 0 8px;padding:0}
+</style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/learnora-design.css">
+</head>
+<body><header><nav class="nav" aria-label="Main navigation"><a class="brand" href="/"><img src="/favicon.svg" alt="Learnora" width="26" height="26" style="vertical-align:-6px;margin-right:7px">Learnora</a><div class="nav-links"><a href="/">Home</a><a href="/#subjects">Subjects</a><a href="/#resources">Resources</a><a href="/computer-science/">All Computer Science</a></div></nav></header><main><div class="breadcrumb"><a href="/">Home</a> / <a href="/computer-science/">Computer Science</a> / Make a Number Guessing Game in Python</div><section class="hero"><span class="tag">COMPUTER SCIENCE · GRADES 6–8 · PYTHON</span><h1>Make a Number Guessing Game in Python</h1><p>In this lesson you will build a complete game: the computer picks a secret number, you guess it, and the game tells you "too high" or "too low" until you get it right — or run out of guesses. You will build it line by line, test it, and then make it your own.</p><p class="muted">Learning time: approximately 30–35 minutes · Beginner level</p></section><section class="section"><h2>What You Will Learn</h2><ul>
+<li>Use random.randint() to pick a secret number in a range.</li>
+<li>Use a while loop to repeat guesses until the player wins or runs out of tries.</li>
+<li>Use if, elif and else to give "too high" and "too low" hints.</li>
+<li>Count guesses and stop the game after 10 tries.</li>
+<li>Test the finished game and add your own extension, such as a bigger range.</li>
+</ul></section><section class="section"><h2>1. The Game We Are Building</h2>
+<p>Here is the game in one sentence: the computer thinks of a secret number from 1 to 20, you guess, and after each guess the game tells you whether your guess was too high or too low. You win if you guess the number within 10 tries. If you use all 10 tries without guessing it, the game tells you the secret number and the game ends.</p>
+<p>A good way to build a program is to split it into small jobs, then solve one job at a time. Our game has five jobs: (1) pick a secret number, (2) ask the player for a guess, (3) compare the guess with the secret number and give a hint, (4) repeat until the player wins or runs out of tries, and (5) count the guesses and show the result.</p>
+<p>You will need two ideas from the earlier Python lessons: <code>print()</code> to show messages, and <code>input()</code> to read what the player types. Remember that <code>input()</code> always returns text, so we convert it with <code>int()</code> before comparing it with a number. If those ideas are new to you, read <a href="/computer-science/python-basics">Python Variables, Input and Output</a> first — it explains them step by step.</p>
+<div class="example"><strong>Worked example 1 — a game of guessing in real life.</strong> Imagine a friend thinks of a number from 1 to 20 and you guess 15. Your friend says "too high", so you guess 8. Your friend says "too low", so you guess 12. Each hint cuts down the possible numbers. That is exactly what our program will do — the computer plays the part of your friend.</div></section><section class="section"><h2>2. Picking a Secret Number with random.randint()</h2>
+<p>A game is no fun if the secret number is always the same. Python can pick a random number for us with the <code>random</code> module. A <strong>module</strong> is a ready-made collection of extra tools that Python does not load by itself — you ask for it with an <code>import</code> line at the top of your program.</p>
+<pre class="example" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>import random
+
+secret = random.randint(1, 20)</code></pre>
+<p><code>random.randint(1, 20)</code> picks a whole number from 1 to 20, and both ends are included — the secret number can be 1, or 20, or anything in between. There are 20 possible numbers (20 − 1 + 1 = 20). The line stores the result in a variable called <code>secret</code>, so the rest of the program can compare guesses with it.</p>
+<p>Every time you run the program, <code>randint</code> picks a new number. That is what makes the game worth playing twice. If you wanted a harder game, you could pick from 1 to 50 instead — that gives 50 possible numbers (50 − 1 + 1 = 50) — or an easier game from 1 to 10, which gives 10 possible numbers.</p>
+<div class="example"><strong>Worked example 2 — how many possible numbers?</strong> <code>random.randint(1, 100)</code> can pick any whole number from 1 to 100. Count: 100 − 1 + 1 = 100 possible numbers. Check: the smallest is 1 and the largest is 100, so every whole number in between is possible.</div></section><section class="section"><h2>3. Asking for a Guess</h2>
+<p>To ask the player for a guess, we use <code>input()</code> with a question inside the brackets. The question is printed on the screen, the program waits, and the player types a number and presses Enter.</p>
+<pre class="example" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>guess = int(input("Guess a number from 1 to 20: "))</code></pre>
+<p>This line does two things. First, <code>input("Guess a number from 1 to 20: ")</code> reads what the player types as text. Then <code>int()</code> converts that text into a whole number, which is stored in <code>guess</code>. The conversion matters: without it, <code>guess</code> would be the text "7" instead of the number 7, and comparing text with a number would not work the way we want.</p>
+<p>One detail to remember: if the player types something that is not a number, such as "seven", <code>int()</code> cannot convert it and the program stops with a ValueError. Real games handle that gracefully, but for this first game we will assume the player types a number — and you will see in the testing section how to check for it.</p></section><section class="section"><h2>4. Repeating Guesses with a while Loop</h2>
+<p>One guess is not a game. We need the program to keep asking until the player wins or runs out of tries. A <strong>while loop</strong> repeats a block of code for as long as its condition is true. The condition for our game is simple: keep going while the player has used fewer than 10 guesses.</p>
+<pre class="example" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>guesses = 0
+while guesses &lt; 10:
+    guess = int(input("Guess a number from 1 to 20: "))
+    guesses = guesses + 1</code></pre>
+<p>Read it like this: <code>guesses</code> starts at 0. While <code>guesses</code> is less than 10, ask for a guess and add 1 to <code>guesses</code>. The indented lines — the ones pushed in by four spaces — are the lines that repeat. The line <code>guesses = guesses + 1</code> is the most important line in the loop: without it, <code>guesses</code> would stay at 0 forever and the loop would never stop.</p>
+<div class="example"><strong>Worked example 3 — counting loop runs.</strong> How many times does this loop run?</div>
+<pre class="example" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>count = 0
+while count &lt; 5:
+    count = count + 1
+print(count)</code></pre>
+<p>Trace it: count goes 0, 1, 2, 3, 4, 5. The loop runs while count is less than 5, so it runs 5 times, and then prints 5. Check: the loop stops as soon as count reaches 5, because 5 is not less than 5.</p>
+<p>A loop that never stops is called an <strong>infinite loop</strong>. If your game ever keeps asking for guesses forever, the first thing to check is whether the counter is increasing inside the loop. In IDLE you can stop a runaway program with Ctrl+C.</p></section><section class="section"><h2>5. Giving Hints with if, elif and else</h2>
+<p>After each guess, the program must decide what to say. There are three possibilities: the guess is exactly right, the guess is too low, or the guess is too high. Python's <code>if</code>, <code>elif</code> and <code>else</code> handle exactly this kind of three-way choice.</p>
+<pre class="example" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>if guess == secret:
+    print("You got it!")
+elif guess &lt; secret:
+    print("Too low. Try again.")
+else:
+    print("Too high. Try again.")</code></pre>
+<p>Notice the double equals sign <code>==</code>. A single <code>=</code> stores a value in a variable; a double <code>==</code> asks whether two values are equal. So <code>guess == secret</code> asks "is the guess the same as the secret number?" If it is, Python runs the first indented block. If not, Python checks the next condition: <code>guess &lt; secret</code> asks "is the guess smaller than the secret number?" If that is true, it prints "Too low." Otherwise — the guess must be bigger — the <code>else</code> block prints "Too high."</p>
+<p>Only one of the three blocks runs for each guess. That matters: a guess cannot be both too high and too low, and the program should never print two hints for one guess.</p>
+<div class="example"><strong>Worked example 4 — tracing the hints.</strong> Suppose the secret number is 7. The player guesses 3, then 9, then 7. Guess 3: 3 is not equal to 7, and 3 is less than 7, so the program prints "Too low. Try again." Guess 9: 9 is not equal to 7, and 9 is not less than 7, so the else block prints "Too high. Try again." Guess 7: 7 equals 7, so the program prints "You got it!" Check: three guesses, three different branches, one hint each.</div></section><section class="section"><h2>6. Counting Guesses and the 10-Guess Limit</h2>
+<p>We already count guesses inside the loop, but we also need to know when the game is over and what to say. There are two endings: the player wins, or the player runs out of guesses. We keep track with a variable called <code>won</code>, which starts as <code>False</code> and becomes <code>True</code> only when the player guesses correctly.</p>
+<pre class="example" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>won = False
+while guesses &lt; 10:
+    guess = int(input("Guess a number from 1 to 20: "))
+    guesses = guesses + 1
+    if guess == secret:
+        print("You got it!")
+        won = True
+        break
+    elif guess &lt; secret:
+        print("Too low. Try again.")
+    else:
+        print("Too high. Try again.")</code></pre>
+<p><code>break</code> is a new keyword: it jumps out of the loop immediately, without waiting for the condition to become false. When the player guesses correctly, there is no point asking for more guesses, so we set <code>won</code> to <code>True</code> and break out. After the loop, one last <code>if</code> decides the final message:</p>
+<pre class="example" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>if won:
+    print("You guessed it in", guesses, "tries.")
+else:
+    print("Out of guesses! The number was", secret)</code></pre>
+<p>Check the limit with arithmetic: if the player uses 4 guesses, they have 10 − 4 = 6 guesses left. If they use all 10, they have 10 − 10 = 0 left, the loop condition <code>guesses &lt; 10</code> is false, and the game ends with "Out of guesses!"</p>
+<div class="example"><strong>Worked example 5 — the losing game.</strong> Suppose the secret number is 13 and the player guesses 1, 2, 3, 4, 5, 6, 7, 8, 9, 10. All ten guesses are less than 13, so the program prints "Too low. Try again." ten times. After the tenth guess, <code>guesses</code> is 10, the loop stops, <code>won</code> is still <code>False</code>, and the program prints "Out of guesses! The number was 13". Check: 10 guesses used, 0 left, and the secret number is finally revealed.</div></section><section class="section"><h2>7. The Finished Game, Testing and Extensions</h2>
+<p>Here is the complete game, with all five jobs together. Type it into a new file in IDLE, save it as <code>guessing_game.py</code>, and press F5 to play.</p>
+<pre class="example" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>import random
+
+secret = random.randint(1, 20)
+guesses = 0
+won = False
+
+while guesses &lt; 10:
+    guess = int(input("Guess a number from 1 to 20: "))
+    guesses = guesses + 1
+    if guess == secret:
+        print("You got it!")
+        won = True
+        break
+    elif guess &lt; secret:
+        print("Too low. Try again.")
+    else:
+        print("Too high. Try again.")
+
+if won:
+    print("You guessed it in", guesses, "tries.")
+else:
+    print("Out of guesses! The number was", secret)</code></pre>
+<p><strong>Test it like a game tester.</strong> Play three test games: (1) guess the number on your very first try — the program should print "You got it!" and "You guessed it in 1 tries." (2) Deliberately use all 10 guesses without guessing correctly — you should see "Out of guesses!" and the secret number. (3) Guess too low, then too high, then correctly — check that each hint matches the guess. If a hint is wrong, the comparison is the first place to look.</p>
+<p><strong>Make it your own.</strong> The easiest extension is a bigger range: change <code>random.randint(1, 20)</code> to <code>random.randint(1, 50)</code> and change the question to "Guess a number from 1 to 50: ". Another extension is to print how many guesses are left after each wrong guess: <code>print("You have", 10 - guesses, "guesses left.")</code>. After 7 guesses, that prints "You have 3 guesses left." Check: 10 − 7 = 3.</p></section><section class="section"><h2>Common Mistakes to Avoid</h2>
+<div class="mistake"><strong>Mistake 1: Forgetting to import random.</strong> Wrong: using <code>random.randint(1, 20)</code> with no import line. Correct: put <code>import random</code> at the top of the program — Python reports a NameError without it.</div>
+<div class="mistake"><strong>Mistake 2: Comparing text with a number.</strong> Wrong: <code>guess = input("Guess: ")</code> then <code>if guess == secret</code>. Correct: <code>guess = int(input("Guess: "))</code> — input() returns text, and text is never equal to a number.</div>
+<div class="mistake"><strong>Mistake 3: Using = instead of == in the comparison.</strong> Wrong: <code>if guess = secret:</code>. Correct: <code>if guess == secret:</code> — a single = stores a value; a double == compares two values.</div>
+<div class="mistake"><strong>Mistake 4: Forgetting to count the guess.</strong> Wrong: leaving out <code>guesses = guesses + 1</code>. Correct: count inside the loop, or the loop never ends — guesses stays at 0 forever.</div>
+<div class="mistake"><strong>Mistake 5: Forgetting the break after a win.</strong> Wrong: printing "You got it!" but not breaking out of the loop. Correct: set <code>won = True</code> and <code>break</code>, or the game keeps asking for guesses after the player has already won.</div>
+<div class="mistake"><strong>Mistake 6: Thinking randint(1, 20) can never pick 20.</strong> Wrong: assuming the largest number is 19. Correct: both ends are included — randint(1, 20) can pick 1 or 20.</div></section><section class="section"><h2>Worked examples</h2><p>Each example is worked through step by step, with a check at the end. Cover the answer, trace it yourself, then compare.</p><ol class="examples">
+<li><strong>How many possible numbers?</strong> <code>random.randint(1, 20)</code> can pick 20 numbers. <strong>Check:</strong> 20 − 1 + 1 = 20.</li>
+<li><strong>Trace a winning game.</strong> Secret number 7. Guesses: 3, 9, 7. Guess 3 prints "Too low. Try again." Guess 9 prints "Too high. Try again." Guess 7 prints "You got it!" and then "You guessed it in 3 tries." <strong>Check:</strong> three guesses used, so guesses is 3.</li>
+<li><strong>Trace a losing game.</strong> Secret number 13. Guesses 1 to 10 are all too low, so the program prints "Too low. Try again." ten times, then "Out of guesses! The number was 13". <strong>Check:</strong> 10 guesses used, 0 left.</li>
+<li><strong>Count the loop runs.</strong> <code>count = 0</code>, then <code>while count &lt; 3:</code> prints "Hello" and adds 1 to count. The loop runs 3 times and prints "Hello" three times. <strong>Check:</strong> count goes 0, 1, 2, 3 and stops at 3.</li>
+<li><strong>Count from 1 to 4.</strong> <code>n = 1</code>, then <code>while n &lt;= 4:</code> prints n and adds 1. Output: 1, 2, 3, 4. <strong>Check:</strong> the loop runs 4 times, once for each number from 1 to 4.</li>
+<li><strong>Guesses left.</strong> The limit is 10 guesses and Omar has used 4. He has 10 − 4 = 6 guesses left. <strong>Check:</strong> 4 + 6 = 10.</li>
+<li><strong>Trace a quick win.</strong> Secret number 17. Guesses: 10, 20, 17. Guess 10 is too low, guess 20 is too high, guess 17 wins. Final message: "You guessed it in 3 tries." <strong>Check:</strong> 10 &lt; 17 &lt; 20, so the hints are correct.</li>
+<li><strong>The missing counter.</strong> A student writes a while loop but forgets <code>guesses = guesses + 1</code>. The loop asks for guesses forever, because guesses never reaches 10. The fix is to add the counting line inside the loop. <strong>Check:</strong> with the fix, guesses grows 0, 1, 2, and the loop stops at 10.</li>
+</ol></section><section class="section"><h2>Practice Exercises</h2><p>Try each question on paper or in IDLE before opening the answers.</p><ol>
+<li>What does <code>random.randint(1, 10)</code> do, and how many numbers can it pick?</li>
+<li>Write the two lines that pick a secret number from 1 to 20.</li>
+<li>Why do we write <code>int(input(...))</code> instead of just <code>input(...)</code> in this game?</li>
+<li>How many times does this loop run? <code>count = 0</code>, <code>while count &lt; 5:</code>, <code>count = count + 1</code></li>
+<li>Trace the game: secret number 7, guesses 5, 8, 7. What does the program print each time?</li>
+<li>What happens if the line <code>guesses = guesses + 1</code> is left out of the loop?</li>
+<li>What is the difference between <code>=</code> and <code>==</code> in Python?</li>
+<li>The guess limit is 10 and Sara has used 7 guesses. How many does she have left?</li>
+<li>Write the if/elif/else lines that print "Too low. Try again." when the guess is smaller than the secret number.</li>
+<li>Trace the game: secret number 20, guesses 10, 15, 20. What is the final message?</li>
+<li>Word problem: In a guessing game from 1 to 50, Omar guesses 25 (too low), 40 (too high) and 32 (correct). How many guesses did he use, and how many of the 10 allowed guesses are left?</li>
+<li>Word problem: A teacher changes the game to a range of 1 to 100 with 10 guesses. How many possible secret numbers are there, and why is this game harder than the 1 to 20 game?</li>
+</ol><details><summary><strong>Show practice answers and working</strong></summary><ol>
+<li>It picks a random whole number from 1 to 10, including both ends. It can pick 10 numbers: 10 − 1 + 1 = 10.</li>
+<li><code>import random</code> then <code>secret = random.randint(1, 20)</code>.</li>
+<li>input() returns text. int() converts the typed digits into a number so it can be compared with the secret number.</li>
+<li>5 times. Count goes 0, 1, 2, 3, 4, 5 and the loop stops when count reaches 5.</li>
+<li>Guess 5: "Too low. Try again." Guess 8: "Too high. Try again." Guess 7: "You got it!" then "You guessed it in 3 tries."</li>
+<li>The loop never stops. guesses stays at 0, so the condition guesses &lt; 10 is always true — an infinite loop.</li>
+<li>A single = stores a value in a variable; a double == compares two values and gives True or False.</li>
+<li>3 guesses left. Check: 10 − 7 = 3.</li>
+<li><code>elif guess &lt; secret:</code> then <code>print("Too low. Try again.")</code> on the next indented line.</li>
+<li>Guess 10: "Too low." Guess 15: "Too low." Guess 20: "You got it!" Final message: "You guessed it in 3 tries."</li>
+<li>He used 3 guesses and has 7 left. Check: 10 − 3 = 7.</li>
+<li>There are 100 possible secret numbers (100 − 1 + 1 = 100). It is harder because the same 10 guesses must search a range five times bigger than 1 to 20.</li>
+</ol></details></section><section class="section" id="quiz"><h2>Test Your Understanding</h2><p>Choose one answer for each question, then select Check Answers. Each question is worth one point.</p><form id="quiz-form"><fieldset class="quiz-question" data-question="q1"><legend>1. What does random.randint(1, 20) do?</legend><label><input type="radio" name="q1" value="a"> A. It picks a random whole number from 1 to 20</label><label><input type="radio" name="q1" value="b"> B. It always picks 20</label><label><input type="radio" name="q1" value="c"> C. It picks a random decimal number</label><div class="quiz-feedback" hidden aria-live="polite"></div></fieldset><fieldset class="quiz-question" data-question="q2"><legend>2. Why does the game use int(input(...))?</legend><label><input type="radio" name="q2" value="a"> A. To make the question longer</label><label><input type="radio" name="q2" value="b"> B. To convert the typed text into a number</label><label><input type="radio" name="q2" value="c"> C. To print the guess</label><div class="quiz-feedback" hidden aria-live="polite"></div></fieldset><fieldset class="quiz-question" data-question="q3"><legend>3. What does break do inside the while loop?</legend><label><input type="radio" name="q3" value="a"> A. It pauses the program</label><label><input type="radio" name="q3" value="b"> B. It jumps out of the loop immediately</label><label><input type="radio" name="q3" value="c"> C. It restarts the loop</label><div class="quiz-feedback" hidden aria-live="polite"></div></fieldset><fieldset class="quiz-question" data-question="q4"><legend>4. True or false? random.randint(1, 20) can pick the number 20.</legend><label><input type="radio" name="q4" value="a"> A. True</label><label><input type="radio" name="q4" value="b"> B. False</label><div class="quiz-feedback" hidden aria-live="polite"></div></fieldset><fieldset class="quiz-question" data-question="q5"><legend>5. Find the mistake. A student writes: Step 1 — secret = random.randint(1, 20). Step 2 — guess = input("Guess: "). Step 3 — if guess == secret: print("You got it!"). Which step is wrong?</legend><label><input type="radio" name="q5" value="a"> A. Step 1</label><label><input type="radio" name="q5" value="b"> B. Step 2</label><label><input type="radio" name="q5" value="c"> C. Step 3</label><div class="quiz-feedback" hidden aria-live="polite"></div></fieldset><div class="no-print" style="margin-top:20px"><button type="submit">Check Answers</button></div></form><div id="quiz-result" aria-live="polite"><div class="score-number" id="score-number"></div><div id="score-message"></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><p id="score-detail"></p><button type="button" id="retake-quiz" class="no-print">Retake Quiz</button></div></section><section class="random-quiz" id="random-quiz" data-slug="computer-science-python-guessing-game"><h2>Try a New Random Quiz</h2><p>Ten fresh questions, drawn from 24 practice questions for this lesson — a different set every day, and a new set whenever you press “New questions”. Your answers stay on this device; nothing is sent anywhere. <a href="/how-to-use/">Learn how to use this quiz</a>.</p><p class="rq-note">This random quiz needs JavaScript. Turn JavaScript on to use it — the five-question quiz above works without it.</p><div id="rq-score" class="rq-score" aria-live="polite"></div><div id="rq-questions"></div><div id="rq-final" class="rq-score" aria-live="polite" hidden></div><p class="no-print"><button type="button" id="rq-print-quiz">Print this quiz</button></p></section><section class="section"><h2>Free Printable Worksheet</h2><p>Print this worksheet or save it as a PDF for extra practice.</p><div class="worksheet"><h3>Learnora — Computer Science · Grades 6–8</h3><h2>Make a Number Guessing Game Worksheet</h2><p>Name: __________________________ Date: _______________</p><p><strong>Instructions:</strong> Trace the programs on paper, then check your answers in IDLE.</p><ol>
+<li>How many numbers can <code>random.randint(1, 50)</code> pick? Show your working.<span class="write-line"></span><span class="write-line"></span></li>
+<li>Trace the game: secret number 9, guesses 4, 12, 9. What does the program print each time?<span class="write-line"></span><span class="write-line"></span></li>
+<li>How many times does this loop run? <code>count = 0</code>, <code>while count &lt; 10:</code>, <code>count = count + 1</code>, <code>print(count)</code><span class="write-line"></span><span class="write-line"></span></li>
+<li>Write the line that asks the player for a guess from 1 to 50 and stores it as a number.<span class="write-line"></span><span class="write-line"></span></li>
+<li>What is wrong with this line, and how do you fix it? <code>if guess = secret:</code><span class="write-line"></span><span class="write-line"></span></li>
+<li>The guess limit is 10 and Lina has used 6 guesses. How many does she have left?<span class="write-line"></span><span class="write-line"></span></li>
+<li>Trace the game: secret number 5, guesses 2, 7, 5. What is the final message, and after how many tries?<span class="write-line"></span><span class="write-line"></span></li>
+<li>Change the finished game so the range is 1 to 100 and the player gets 10 guesses. Write the two lines you would change.<span class="write-line"></span><span class="write-line"></span></li>
+</ol><p><strong>Keep practising — you are making progress!</strong></p><p class="muted">Learnora — Learn Better. Practice Smarter.</p></div><div class="no-print" style="margin-top:18px"><button type="button" id="print-worksheet">Print Worksheet / Save as PDF</button></div><details class="no-print" style="margin-top:20px"><summary><strong>Teacher / Parent Answer Key</strong></summary><ol>
+<li>50 numbers. Check: 50 − 1 + 1 = 50.</li>
+<li>Guess 4: "Too low. Try again." Guess 12: "Too high. Try again." Guess 9: "You got it!" then "You guessed it in 3 tries."</li>
+<li>10 times, and it prints 10. Count goes 0 to 10 and the loop stops when count reaches 10.</li>
+<li><code>guess = int(input("Guess a number from 1 to 50: "))</code></li>
+<li>A single = stores a value; a comparison needs a double ==. Fixed: <code>if guess == secret:</code>. Without the fix, Python gives a SyntaxError.</li>
+<li>4 guesses left. Check: 10 − 6 = 4.</li>
+<li>Final message: "You guessed it in 3 tries." Guess 2 is too low, guess 7 is too high, guess 5 is correct.</li>
+<li>Change <code>secret = random.randint(1, 20)</code> to <code>secret = random.randint(1, 100)</code> and change the question to "Guess a number from 1 to 100: ".</li>
+</ol></details></section><section class="section"><h2>Sources and further reading</h2><ul>
+<li><a href="https://docs.python.org/3/library/random.html" target="_blank" rel="noopener noreferrer">Python documentation — random: generate pseudo-random numbers</a>. The reference for random.randint(), including that both ends of the range are included.</li>
+<li><a href="https://docs.python.org/3/tutorial/controlflow.html" target="_blank" rel="noopener noreferrer">Python documentation — More Control Flow Tools</a>. if statements, while loops, break and else clauses, with examples you can try.</li>
+<li><a href="https://docs.python.org/3/tutorial/errors.html" target="_blank" rel="noopener noreferrer">Python documentation — Errors and Exceptions</a>. Syntax errors, NameError and ValueError, and how to read an error message.</li>
+<li><a href="https://docs.python.org/3/library/functions.html" target="_blank" rel="noopener noreferrer">Python documentation — Built-in Functions</a>. The reference for print() and input(), which the game uses to talk to the player.</li>
+</ul><p>These independent resources support further study; they do not imply formal alignment with any one national curriculum. Learnora's lesson is curriculum-neutral.</p></section><section class="section"><h2>What you can do now</h2><ul>
+<li>You can now pick a secret number with random.randint() and explain why both ends of the range are included.</li>
+<li>You can now use a while loop to repeat guesses until the player wins or runs out of tries.</li>
+<li>You can now give "too high" and "too low" hints with if, elif and else.</li>
+<li>You can now count guesses, stop the game after 10 tries, and show the right final message.</li>
+<li>You can now test a game with winning and losing plays, and extend it to a bigger range.</li>
+</ul><p>Next step: try changing the range to 1 to 50 and play it with a friend — or revisit <a href="/computer-science/python-basics">Python Variables, Input and Output</a> to strengthen the input skills this game uses.</p></section><section class="section"><h2>Lesson Summary</h2><ul>
+<li>import random loads the random module; random.randint(1, 20) picks a whole number from 1 to 20, ends included.</li>
+<li>input() returns text, so convert it with int() before comparing it with a number.</li>
+<li>A while loop repeats while its condition is true; count inside the loop or it never stops.</li>
+<li>if, elif and else give exactly one hint per guess: correct, too low or too high.</li>
+<li>Use == to compare values and = to store them — they are not the same.</li>
+<li>break jumps out of a loop early; a won flag remembers whether the player won.</li>
+</ul></section><section class="section"><h2>Continue Learning</h2><ul>
+<li><a href="/computer-science/python-basics">Previous: Python Variables, Input and Output</a></li>
+<li><a href="/computer-science/algorithms">Computer Science: Algorithms and Flowcharts</a></li>
+<li><a href="/computer-science/">All Computer Science Lessons</a></li>
+<li><a href="#random-quiz">Try a new random quiz</a></li>
+</ul></section></main><p class="muted">Educational note: This is a curriculum-neutral lesson for Grades 6–8. Teachers and parents can adapt examples and practice to their local curriculum.</p><footer><strong>Learnora</strong><br>Learn Better. Practice Smarter.<br><a href="/">Home</a> · <a href="/computer-science/">All Computer Science</a> · <a href="/about">About</a><p><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a></p></footer><script src="/scripts/pages/computer-science-python-guessing-game.js" defer></script>
+<script src="/scripts/quiz-banks/computer-science-python-guessing-game-bank.js" defer></script>
+<script src="/scripts/quiz-engine.js" defer></script>
+</body>
+</html>

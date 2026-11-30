@@ -1,1 +1,33 @@
-(function(){const A={"q1":{"a":1,"e":"A straight angle is 180°.","correctText":"B. 180°"},"q2":{"a":1,"e":"Vertically opposite angles are equal.","correctText":"B. Equal"},"q3":{"a":1,"e":"Co-interior angles are supplementary.","correctText":"B. 180°"},"q4":{"a":2,"e":"(5 − 2) × 180° = 540°.","correctText":"C. 540°"},"q5":{"a":1,"e":"Triangle angles add to 180°: 180 − 50 − 60 = 70°.","correctText":"B. 70°"}},f=document.getElementById('quiz');f.addEventListener('submit',function(e){e.preventDefault();let n=0;Object.keys(A).forEach(k=>{const v=f.querySelector('input[name="'+k+'"]:checked'),i=Number(k.slice(1)),p=document.getElementById('f'+i);if(v&&Number(v.value)===A[k].a){n++;p.textContent='Correct. '+A[k].e;p.style.color='#087e50'}else{p.textContent='Review. Correct answer: '+A[k].correctText+'. '+A[k].e;p.style.color='#9a4b24'}});document.getElementById('score').textContent='Score: '+n+' / 5 ('+(n*20)+'%). Review the explanations and try again.'});document.getElementById('again').addEventListener('click',function(){f.reset();Object.keys(A).forEach(k=>{const p=document.getElementById('f'+k.slice(1));p.textContent='';p.removeAttribute('style')});document.getElementById('score').textContent=''});document.getElementById('print').addEventListener('click',function(){window.print()})})();
+(function() {
+"use strict";
+const answers={
+q1:{correct:"b",correctText:"B. 180°",explanation:"A straight angle is 180°."},
+q2:{correct:"b",correctText:"B. Equal",explanation:"Vertically opposite angles are equal."},
+q3:{correct:"b",correctText:"B. 180°",explanation:"Co-interior angles are supplementary."},
+q4:{correct:"c",correctText:"C. 540°",explanation:"(5 − 2) × 180° = 540°."},
+q5:{correct:"b",correctText:"B. 70°",explanation:"Triangle angles add to 180°: 180 − 50 − 60 = 70°."}
+};
+const form=document.getElementById("quiz-form"),result=document.getElementById("quiz-result");
+const scoreNumber=document.getElementById("score-number"),scoreMessage=document.getElementById("score-message"),scoreDetail=document.getElementById("score-detail"),progressFill=document.getElementById("progress-fill"),retakeButton=document.getElementById("retake-quiz"),printButton=document.getElementById("print-worksheet");
+if(form&&result&&scoreNumber&&scoreMessage&&scoreDetail&&progressFill&&retakeButton){
+form.addEventListener("submit",function(event){
+event.preventDefault();let score=0,answered=0;
+Object.keys(answers).forEach(function(name){
+const item=answers[name],question=form.querySelector('[data-question="'+name+'"]'),selected=form.querySelector('input[name="'+name+'"]:checked'),feedback=question&&question.querySelector(".quiz-feedback");
+if(!feedback)return;feedback.hidden=false;feedback.className="quiz-feedback";
+if(!selected){feedback.classList.add("unanswered");feedback.textContent="Not answered. Correct answer: "+item.correctText+". "+item.explanation;return;}
+answered++;if(selected.value===item.correct){score++;feedback.classList.add("correct");feedback.textContent="Correct! "+item.explanation;}
+else{feedback.classList.add("incorrect");feedback.textContent="Incorrect. Correct answer: "+item.correctText+". "+item.explanation;}
+});
+const total=Object.keys(answers).length,percent=Math.round(score/total*100);
+scoreNumber.textContent=score+" / "+total;scoreDetail.textContent=percent+"% correct · "+answered+" of "+total+" questions answered.";progressFill.style.width=percent+"%";
+scoreMessage.textContent=score===total?"Excellent! Perfect score.":score>=4?"Great work! Review the explanations to strengthen your skills.":score>=3?"Good effort! Review the lesson and try again.":"Keep practising! Work through the examples and try again.";
+result.style.display="block";
+});
+retakeButton.addEventListener("click",function(){
+form.reset();form.querySelectorAll(".quiz-feedback").forEach(function(feedback){feedback.hidden=true;feedback.textContent="";feedback.className="quiz-feedback";});
+scoreNumber.textContent="0 / 5";scoreMessage.textContent="";scoreDetail.textContent="0% correct · 0 of 5 questions answered.";progressFill.style.width="0%";result.style.display="none";
+});
+}
+if(printButton){printButton.addEventListener("click",function(){window.print();});}
+})();

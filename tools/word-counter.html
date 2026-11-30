@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free word counter: count words, characters, sentences and paragraphs as you type, see your reading time and your most-used words. No account needed.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://learnora-ab2.pages.dev/tools/word-counter">
+<meta property="og:title" content="Word Counter | Learnora Tools">
+<meta property="og:description" content="Count words, characters, sentences and paragraphs live as you type, with reading time and your most-used words.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://learnora-ab2.pages.dev/tools/word-counter">
+<title>Word Counter | Learnora Tools</title>
+<link rel="stylesheet" href="/accessibility.css"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Word Counter","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"url":"https://learnora-ab2.pages.dev/tools/word-counter"}</script>
+<style>
+:root{--navy:#173b63;--teal:#117454;--ink:#263445;--muted:#66758a;--bg:#f4f7fb;--line:#e1e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Arial,Helvetica,sans-serif}a{color:var(--teal)}header,footer{background:#fff;padding:16px 20px;border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);border-bottom:0;text-align:center;color:var(--muted)}nav,main{max-width:900px;margin:auto}nav{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.brand{font-size:25px;font-weight:800;color:var(--navy);text-decoration:none}nav div{display:flex;gap:16px;flex-wrap:wrap}nav div a{text-decoration:none;color:var(--navy);font-weight:600}main{padding:30px 18px 55px}.crumb{font-size:14px;color:#4b596b;margin-bottom:17px}.hero,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:clamp(18px,4vw,28px);margin-bottom:20px}.hero{border-top:5px solid #117454}.tag{display:inline-block;background:#e8f6ed;color:#126239;border-radius:30px;padding:4px 12px;font-size:13px;font-weight:700}h1,h2,h3{color:var(--navy);line-height:1.3}h1{font-size:clamp(30px,5vw,42px);margin:12px 0}h2{font-size:23px;margin-top:0}.muted{color:var(--muted)}label{display:block;font-weight:700;margin:12px 0 4px}textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;width:100%;min-height:180px}button{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}button.secondary{background:#e7f2ef;color:var(--ink);margin-left:8px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-top:14px}.stat{background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:14px}.stat .num{font-size:1.6rem;font-weight:800;color:var(--navy)}.stat .lbl{font-size:14px;color:var(--muted)}li{margin:7px 0}
+</style>
+  <link rel="stylesheet" href="/learnora-design.css">
+</head>
+<body>
+<header><nav aria-label="Main navigation"><a class="brand" href="/"><img src="/favicon.svg" alt="Learnora" width="26" height="26" style="vertical-align:-6px;margin-right:7px">Learnora</a><div><a href="/">Home</a><a href="/#subjects">Subjects</a><a href="/tools/">Tools</a><a href="/about">About</a></div></nav></header>
+<main>
+<div class="crumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / Word Counter</div>
+<section class="hero"><span class="tag">STUDENT TOOL · ENGLISH</span><h1>Word Counter</h1><p>Paste or type your writing and watch the counts update as you type — words, characters, sentences, paragraphs, reading time and your most-used words.</p><p class="muted">Free to use. Nothing you type leaves your browser, and nothing is saved.</p></section>
+
+<section class="panel"><h2>Your text</h2>
+<label for="wc-text">Type or paste your writing here</label>
+<textarea id="wc-text" aria-describedby="wc-reading" placeholder="Start typing or paste your paragraph here…"></textarea>
+<br><button type="button" class="secondary" id="wc-sample">Try a sample paragraph</button>
+<button type="button" class="secondary" id="wc-clear">Clear</button>
+<div class="stats" aria-live="polite">
+<div class="stat"><div class="num" id="wc-words">0</div><div class="lbl">Words</div></div>
+<div class="stat"><div class="num" id="wc-chars">0</div><div class="lbl">Characters (with spaces)</div></div>
+<div class="stat"><div class="num" id="wc-chars-nospace">0</div><div class="lbl">Characters (no spaces)</div></div>
+<div class="stat"><div class="num" id="wc-sentences">0</div><div class="lbl">Sentences</div></div>
+<div class="stat"><div class="num" id="wc-paragraphs">0</div><div class="lbl">Paragraphs</div></div>
+</div>
+<p id="wc-reading">Type something to see your reading time.</p>
+</section>
+
+<section class="panel"><h2>Most-used words</h2><p>Your top words, not counting common words like “the”, “and” and “is”. If one word appears far more than the rest, try a synonym to vary your writing.</p><ol id="wc-top"><li>No repeated words yet — common words like “the” and “and” are not counted here.</li></ol></section>
+
+<section class="panel"><h2>How the counts work</h2><ul>
+<li><strong>Words:</strong> groups of letters or numbers separated by spaces.</li>
+<li><strong>Sentences:</strong> counted by end marks — full stops, exclamation marks and question marks.</li>
+<li><strong>Paragraphs:</strong> blocks of text separated by a blank line.</li>
+<li><strong>Reading time:</strong> about 200 words a minute, the usual speed for a student reader.</li>
+</ul></section>
+
+<section class="panel"><h2>Learn the idea first</h2><p>Good writing is explained step by step in these lessons:</p><ul>
+<li><a href="/english/grade-6-8/paragraph-writing-topic-sentences-supporting-details">Paragraph Writing: Topic Sentences and Supporting Details</a> — English</li>
+<li><a href="/english/grade-6-8/argument-writing-claims-reasons-evidence">Argument Writing: Claims, Reasons and Evidence</a> — English</li>
+<li><a href="/english/grade-6-8/sentence-types-and-structure">Sentence Types and Structure</a> — English</li>
+</ul><p><a href="/tools/">All tools</a> · <a href="/">Learnora home</a></p></section>
+</main>
+<footer><strong>Learnora</strong><br>Learn Better. Practice Smarter.<br><a href="/">Home</a> · <a href="/about">About</a> · <a href="/editorial-policy">Editorial Policy</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a></footer>
+<script src="/scripts/tools/word-counter.js" defer></script>
+</body></html>

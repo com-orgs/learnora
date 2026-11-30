@@ -1,0 +1,728 @@
+/* ============================================================
+   Learnora design refresh — Wave 14 (2026-11-27)
+   Shared design system for lesson, hub, tool, guide and
+   information pages. Loaded AFTER each page's inline <style>
+   and after accessibility.css, so equal-specificity rules here
+   win. Every rule below is scoped to body:not(.home) so the
+   homepage (body.home) keeps its own inline design system.
+   Palette: navy / teal / gold, from the Learnora logo.
+   No external fonts — system font stack only.
+   ============================================================ */
+
+:root {
+  --ln-navy: #173b63;
+  --ln-navy-deep: #0e2a44;
+  --ln-teal: #0b6b4e;          /* accessible text teal (matches accessibility.css) */
+  --ln-teal-bright: #117454;   /* decorative / large-text teal */
+  --ln-teal-ink: #116548;
+  --ln-gold: #f2b544;
+  --ln-gold-deep: #9a6d0d;     /* gold-brown, safe for small text on white */
+  --ln-bg: #f3f6f9;
+  --ln-card: #ffffff;
+  --ln-line: #dfe7ee;
+  --ln-ink: #22303f;
+  --ln-muted: #526274;
+  --ln-radius: 20px;
+  --ln-shadow: 0 12px 32px rgba(23, 59, 99, .08);
+  --ln-shadow-lg: 0 22px 52px rgba(23, 59, 99, .14);
+}
+
+/* ---------- base typography & page frame ---------- */
+
+body:not(.home) {
+  background: linear-gradient(180deg, #f8fafc 0%, var(--ln-bg) 100%);
+  color: var(--ln-ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.7;
+}
+
+body:not(.home) main {
+  max-width: 1060px;
+  margin: 36px auto;
+  padding: 0 20px;
+}
+
+/* Some lesson templates use .wrap instead of a wide main. */
+body:not(.home) .wrap {
+  width: min(1060px, calc(100% - 36px));
+}
+
+body:not(.home) h1,
+body:not(.home) h2,
+body:not(.home) h3 {
+  color: var(--ln-navy);
+  letter-spacing: -.4px;
+}
+
+body:not(.home) h1 {
+  font-size: clamp(32px, 5vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -1.4px;
+}
+
+body:not(.home) h2 {
+  font-size: clamp(23px, 3vw, 29px);
+  line-height: 1.2;
+}
+
+body:not(.home) h3 {
+  font-size: 1.15rem;
+}
+
+body:not(.home) .muted {
+  color: var(--ln-muted);
+}
+
+body:not(.home) .lead {
+  color: var(--ln-muted);
+  font-size: 1.1rem;
+}
+
+/* ---------- links (re-assert the ones with their own colours) ---------- */
+
+body:not(.home) a {
+  color: var(--ln-teal);
+  text-underline-offset: 2px;
+}
+
+body:not(.home) a:hover {
+  color: var(--ln-teal-bright);
+}
+
+body:not(.home) .brand,
+body:not(.home) .nav-links a,
+body:not(.home) nav div a {
+  color: var(--ln-navy);
+}
+
+body:not(.home) .nav-links a:hover,
+body:not(.home) nav div a:hover {
+  color: var(--ln-teal);
+}
+
+body:not(.home) a.secondary {
+  color: var(--ln-navy);
+}
+
+/* ---------- sticky header & nav ---------- */
+
+/* Anchor targets must clear the sticky header when jumped to. */
+body:not(.home) section[id],
+body:not(.home) .random-quiz,
+body:not(.home) [id="quiz-result"] {
+  scroll-margin-top: 92px;
+}
+
+body:not(.home) header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(23, 59, 99, .06);
+}
+
+body:not(.home) .brand {
+  letter-spacing: -.5px;
+}
+
+body:not(.home) .nav-links a,
+body:not(.home) nav div a {
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition: background .18s ease, color .18s ease;
+}
+
+body:not(.home) .nav-links a:hover,
+body:not(.home) nav div a:hover {
+  background: #eef6f2;
+  text-decoration: none;
+}
+
+body:not(.home) .breadcrumb,
+body:not(.home) .crumb {
+  font-size: .86rem;
+  letter-spacing: .01em;
+}
+
+/* ---------- hero: deep navy panel (the big visible change) ---------- */
+
+body:not(.home) .hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 5vw, 48px);
+  border: 0;
+  border-radius: 24px;
+  background: linear-gradient(125deg, var(--ln-navy-deep) 0%, var(--ln-navy) 55%, #0a6a6c 130%);
+  box-shadow: var(--ln-shadow-lg);
+  color: #ffffff;
+}
+
+body:not(.home) .hero h1 {
+  color: #ffffff;
+  max-width: 760px;
+}
+
+body:not(.home) .hero h2,
+body:not(.home) .hero h3 {
+  color: #ffffff;
+}
+
+body:not(.home) .hero p {
+  color: rgba(255, 255, 255, .88);
+}
+
+body:not(.home) .hero .muted,
+body:not(.home) .hero .lead {
+  color: rgba(255, 255, 255, .72);
+}
+
+body:not(.home) .hero a {
+  color: #9ce1ca;
+}
+
+body:not(.home) .hero .tag {
+  background: rgba(242, 181, 68, .16);
+  color: var(--ln-gold);
+  border: 1px solid rgba(242, 181, 68, .38);
+}
+
+body:not(.home) .hero .kicker {
+  color: var(--ln-gold);
+}
+
+/* Watermark symbols some lesson heroes carry: keep them, make them pale. */
+body:not(.home) .hero::after {
+  color: rgba(255, 255, 255, .07);
+}
+
+/* ---------- content cards ---------- */
+
+body:not(.home) .section,
+body:not(.home) .group,
+body:not(.home) .panel,
+body:not(.home) .card {
+  background: var(--ln-card);
+  border: 1px solid var(--ln-line);
+  border-radius: var(--ln-radius);
+  padding: clamp(22px, 3.5vw, 34px);
+  box-shadow: 0 8px 26px rgba(23, 59, 99, .05);
+}
+
+body:not(.home) .card {
+  margin: 18px 0;
+}
+
+/* Short gold accent bar under section headings. */
+body:not(.home) .section h2::after,
+body:not(.home) .group h2::after,
+body:not(.home) .panel h2::after,
+body:not(.home) .random-quiz h2::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--ln-gold), var(--ln-teal-bright));
+}
+
+body:not(.home) .section h3 {
+  margin-top: 26px;
+}
+
+body:not(.home) .tag {
+  letter-spacing: .04em;
+  padding: 6px 13px;
+}
+
+/* ---------- callouts: examples, mistakes, notes ---------- */
+
+body:not(.home) .example {
+  border-left: 4px solid var(--ln-teal-bright);
+  background: linear-gradient(120deg, #eefaf4, #f2f7fd);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+body:not(.home) .example strong {
+  color: var(--ln-teal-ink);
+}
+
+body:not(.home) .mistake {
+  background: #fff8e9;
+  border-left: 4px solid #d99b28;
+  border-radius: 12px;
+  padding: 15px 17px;
+}
+
+body:not(.home) .note {
+  border-left: 4px solid var(--ln-teal-bright);
+  background: #f3faf7;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+body:not(.home) .callout {
+  border-radius: 14px;
+  border: 1px solid var(--ln-line);
+}
+
+body:not(.home) .learning-callout {
+  border-radius: 14px;
+}
+
+body:not(.home) .visual {
+  border-radius: 14px;
+  border: 1px solid var(--ln-line);
+}
+
+body:not(.home) .formula {
+  color: var(--ln-navy);
+}
+
+/* ---------- lesson map (jump links) ---------- */
+
+body:not(.home) .lesson-map {
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(23, 59, 99, .06);
+}
+
+body:not(.home) .lesson-map a {
+  color: var(--ln-teal-ink);
+  transition: background .18s ease;
+}
+
+/* ---------- quiz: questions as cards, pill buttons, gradient progress ---------- */
+
+body:not(.home) .quiz-question {
+  background: #ffffff;
+  border: 1px solid var(--ln-line);
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 14px;
+}
+
+body:not(.home) .quiz-question > legend,
+body:not(.home) fieldset.quiz-question > legend {
+  font-size: 1.05rem;
+  color: var(--ln-navy);
+}
+
+body:not(.home) .quiz-question label {
+  display: block;
+  margin: 10px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--ln-line);
+  border-radius: 12px;
+  background: #fbfdff;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+body:not(.home) .quiz-question label:hover {
+  border-color: var(--ln-teal-bright);
+  background: #f0f8f4;
+}
+
+body:not(.home) .quiz-question label:has(input:checked) {
+  border-color: var(--ln-teal-bright);
+  background: #e9f6f0;
+}
+
+body:not(.home) .quiz-feedback {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+body:not(.home) #quiz-result {
+  border-radius: 18px;
+  background: linear-gradient(120deg, #f0faf5, #f2f7fd);
+  box-shadow: var(--ln-shadow);
+}
+
+body:not(.home) .score-number,
+body:not(.home) #score-number {
+  font-size: 46px;
+}
+
+body:not(.home) .progress-track {
+  height: 12px;
+  box-shadow: inset 0 1px 3px rgba(23, 59, 99, .12);
+}
+
+body:not(.home) .progress-fill {
+  background: linear-gradient(90deg, var(--ln-teal-bright), #0a6a6c 60%, var(--ln-gold));
+}
+
+/* ---------- random quiz section ---------- */
+
+body:not(.home) .random-quiz {
+  background: linear-gradient(120deg, #fff8e6, #eefaf4);
+  border: 1px solid #ead9a8;
+  border-radius: var(--ln-radius);
+  padding: clamp(22px, 3.5vw, 34px);
+  margin-bottom: 22px;
+  box-shadow: 0 8px 26px rgba(23, 59, 99, .05);
+}
+
+body:not(.home) .random-quiz h2 {
+  color: var(--ln-navy);
+}
+
+body:not(.home) .random-quiz .rq-score {
+  font-weight: 800;
+  color: var(--ln-navy);
+}
+
+/* The engine injects its own rq styles at runtime; these beat them on specificity. */
+body:not(.home) .random-quiz .rq-question {
+  border: 1px solid var(--ln-line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  background: #ffffff;
+}
+
+body:not(.home) .random-quiz .rq-controls button,
+body:not(.home) .random-quiz .rq-check,
+body:not(.home) .random-quiz .rq-new,
+body:not(.home) .random-quiz .rq-retake {
+  border-radius: 999px;
+}
+
+body:not(.home) .random-quiz .rq-solution {
+  border-radius: 12px;
+}
+
+/* ---------- worksheet ---------- */
+
+body:not(.home) .worksheet {
+  border: 2px dashed #9db4c8;
+  border-radius: 16px;
+  background: #fbfdff;
+}
+
+body:not(.home) .worksheet h2 {
+  color: var(--ln-navy);
+}
+
+/* ---------- "Continue learning" band at the end of lessons ---------- */
+
+body:not(.home) .related-learning {
+  background: linear-gradient(125deg, #12395e, #0a6a6c);
+  border: 0;
+  color: #ffffff;
+  box-shadow: var(--ln-shadow-lg);
+}
+
+body:not(.home) .related-learning h2 {
+  color: #ffffff;
+}
+
+body:not(.home) .related-learning p {
+  color: rgba(255, 255, 255, .85);
+}
+
+body:not(.home) .related-learning a {
+  color: #cdeee2;
+}
+
+body:not(.home) .related-learning a:hover {
+  color: #ffffff;
+}
+
+/* ---------- buttons & form controls ---------- */
+
+body:not(.home) button {
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-weight: 750;
+  letter-spacing: .01em;
+  box-shadow: 0 8px 18px rgba(11, 107, 78, .22);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+body:not(.home) button:hover {
+  transform: translateY(-1px);
+}
+
+body:not(.home) button.secondary {
+  background: #e7f2ef;
+  color: var(--ln-navy);
+  box-shadow: none;
+}
+
+body:not(.home) button:disabled {
+  transform: none;
+  box-shadow: none;
+}
+
+body:not(.home) input[type="text"],
+body:not(.home) input[type="number"],
+body:not(.home) input[type="search"],
+body:not(.home) input[type="email"],
+body:not(.home) select,
+body:not(.home) textarea {
+  font: inherit;
+  padding: 11px 14px;
+  border: 1.5px solid #b8c9d7;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ln-ink);
+}
+
+body:not(.home) input:focus,
+body:not(.home) select:focus,
+body:not(.home) textarea:focus {
+  border-color: var(--ln-teal-bright);
+  box-shadow: 0 0 0 3px rgba(17, 116, 84, .14);
+  outline: none;
+}
+
+body:not(.home) summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ln-navy);
+  padding: 10px 0;
+}
+
+body:not(.home) summary:hover {
+  color: var(--ln-teal);
+}
+
+/* ---------- tables & code ---------- */
+
+body:not(.home) .table-wrap {
+  border: 1px solid var(--ln-line);
+  border-radius: 14px;
+}
+
+body:not(.home) table {
+  margin: 18px 0;
+  font-size: .97rem;
+}
+
+body:not(.home) table th {
+  background: var(--ln-navy);
+  color: #ffffff;
+  padding: 11px 14px;
+  border: 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+body:not(.home) table td {
+  padding: 11px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--ln-line);
+  vertical-align: top;
+}
+
+body:not(.home) table tbody tr:nth-child(even) td {
+  background: #f7fafc;
+}
+
+body:not(.home) pre {
+  background: var(--ln-navy-deep);
+  color: #eaf2f8;
+  border-radius: 14px;
+  padding: 18px 20px;
+  overflow-x: auto;
+  font-size: .92rem;
+  line-height: 1.6;
+}
+
+body:not(.home) code {
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+body:not(.home) :not(pre) > code {
+  background: #eef3f7;
+  color: var(--ln-navy);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: .9em;
+}
+
+body:not(.home) pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+/* ---------- hub lesson lists & tool cards ---------- */
+
+body:not(.home) .lesson-grid {
+  gap: 14px;
+}
+
+body:not(.home) .lesson {
+  background: #ffffff;
+  border: 1px solid var(--ln-line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 4px 14px rgba(23, 59, 99, .04);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+body:not(.home) .lesson:hover {
+  transform: translateY(-3px);
+  border-color: var(--ln-teal-bright);
+  box-shadow: var(--ln-shadow);
+}
+
+body:not(.home) .lesson strong {
+  color: var(--ln-navy);
+  font-size: 1.02rem;
+}
+
+body:not(.home) .grid {
+  gap: 16px;
+}
+
+body:not(.home) .topic {
+  background: #ffffff;
+  border: 1px solid var(--ln-line);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(23, 59, 99, .04);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+body:not(.home) .topic:hover {
+  transform: translateY(-3px);
+  border-color: var(--ln-teal-bright);
+  box-shadow: var(--ln-shadow);
+}
+
+body:not(.home) .topic h3 {
+  margin: 0 0 8px;
+}
+
+body:not(.home) .topic h3 a {
+  color: var(--ln-navy);
+  text-decoration: none;
+}
+
+body:not(.home) .topic h3 a:hover {
+  color: var(--ln-teal);
+  text-decoration: underline;
+}
+
+/* Tool result readouts and budget bars. */
+body:not(.home) .result {
+  background: #eefaf4;
+  border: 1px solid #cfe7db;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+body:not(.home) .bar-fill {
+  background: linear-gradient(90deg, var(--ln-teal-bright), #0a6a6c);
+}
+
+/* ---------- footer: deep navy with a gold rule ---------- */
+
+body:not(.home) footer {
+  background: var(--ln-navy-deep);
+  color: rgba(255, 255, 255, .85);
+  border-top: 3px solid var(--ln-gold);
+  padding: 32px 20px;
+  text-align: center;
+}
+
+body:not(.home) footer strong {
+  color: #ffffff;
+}
+
+body:not(.home) footer a {
+  color: #9ce1ca;
+}
+
+body:not(.home) footer a:hover {
+  color: #ffffff;
+}
+
+/* ---------- focus visibility (kept, gold ring) ---------- */
+
+:focus-visible {
+  outline: 3px solid #e6a84f;
+  outline-offset: 3px;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 680px) {
+  body:not(.home) main {
+    margin: 22px auto;
+    padding: 0 16px;
+  }
+
+  body:not(.home) .hero {
+    border-radius: 20px;
+  }
+
+  body:not(.home) .quiz-question {
+    padding: 16px;
+  }
+}
+
+/* ---------- print: light panels again, nothing re-shown ---------- */
+
+@media print {
+  body:not(.home) {
+    background: #ffffff;
+  }
+
+  body:not(.home) .hero {
+    background: #ffffff !important;
+    color: #263445 !important;
+    box-shadow: none !important;
+    border: 1px solid #dfe7ee !important;
+  }
+
+  body:not(.home) .hero h1,
+  body:not(.home) .hero h2,
+  body:not(.home) .hero h3,
+  body:not(.home) .hero p {
+    color: #173b63 !important;
+  }
+
+  body:not(.home) .hero .muted,
+  body:not(.home) .hero .lead {
+    color: #526274 !important;
+  }
+
+  body:not(.home) .hero .tag {
+    background: #e9f6f0 !important;
+    color: #116548 !important;
+    border: 1px solid #cfe7db !important;
+  }
+
+  body:not(.home) .related-learning {
+    background: #ffffff !important;
+    color: #263445 !important;
+    box-shadow: none !important;
+    border: 1px solid #dfe7ee !important;
+  }
+
+  body:not(.home) .related-learning h2,
+  body:not(.home) .related-learning p {
+    color: #173b63 !important;
+  }
+
+  body:not(.home) footer {
+    background: #ffffff !important;
+    color: #526274 !important;
+    border-top: 1px solid #dfe7ee !important;
+  }
+
+  body:not(.home) .section,
+  body:not(.home) .group,
+  body:not(.home) .panel,
+  body:not(.home) .card {
+    box-shadow: none !important;
+  }
+}
