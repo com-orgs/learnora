@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free graph plotter: draw y = f(x) on a graph — lines, curves, sine waves and your own expressions — with zoom, pan and labelled axes.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://learnora-ab2.pages.dev/tools/graph-plotter">
+<meta property="og:title" content="Graph Plotter | Learnora Tools">
+<meta property="og:description" content="Plot lines, curves and your own functions on a labelled graph, with zoom and pan to explore each shape.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://learnora-ab2.pages.dev/tools/graph-plotter">
+<title>Graph Plotter | Learnora Tools</title>
+<link rel="stylesheet" href="/accessibility.css"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Graph Plotter","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"url":"https://learnora-ab2.pages.dev/tools/graph-plotter"}</script>
+<style>
+:root{--navy:#173b63;--teal:#117454;--ink:#263445;--muted:#66758a;--bg:#f4f7fb;--line:#e1e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Arial,Helvetica,sans-serif}a{color:var(--teal)}header,footer{background:#fff;padding:16px 20px;border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);border-bottom:0;text-align:center;color:var(--muted)}nav,main{max-width:900px;margin:auto}nav{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.brand{font-size:25px;font-weight:800;color:var(--navy);text-decoration:none}nav div{display:flex;gap:16px;flex-wrap:wrap}nav div a{text-decoration:none;color:var(--navy);font-weight:600}main{padding:30px 18px 55px}.crumb{font-size:14px;color:#4b596b;margin-bottom:17px}.hero,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:clamp(18px,4vw,28px);margin-bottom:20px}.hero{border-top:5px solid #117454}.tag{display:inline-block;background:#e8f6ed;color:#126239;border-radius:30px;padding:4px 12px;font-size:13px;font-weight:700}h1,h2,h3{color:var(--navy);line-height:1.3}h1{font-size:clamp(30px,5vw,42px);margin:12px 0}h2{font-size:23px;margin-top:0}.muted{color:var(--muted)}label{display:block;font-weight:700;margin:12px 0 4px}input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;width:100%;max-width:320px}button{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}button.secondary{background:#e7f2ef;color:var(--ink);margin-left:8px}.row{display:flex;gap:12px;flex-wrap:wrap}.row label{flex:1;min-width:140px}canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}li{margin:7px 0}
+</style>
+  <link rel="stylesheet" href="/learnora-design.css">
+</head>
+<body>
+<header><nav aria-label="Main navigation"><a class="brand" href="/"><img src="/favicon.svg" alt="Learnora" width="26" height="26" style="vertical-align:-6px;margin-right:7px">Learnora</a><div><a href="/">Home</a><a href="/#subjects">Subjects</a><a href="/tools/">Tools</a><a href="/about">About</a></div></nav></header>
+<main>
+<div class="crumb"><a href="/">Home</a> / <a href="/tools/">Tools</a> / Graph Plotter</div>
+<section class="hero"><span class="tag">STUDENT TOOL · MATHS</span><h1>Graph Plotter</h1><p>Type a function such as x^2 or sin(x) and see its graph — with labelled axes, zoom and pan, so you can explore how each function behaves.</p><p class="muted">Free to use. Nothing you type leaves your browser.</p></section>
+
+<section class="panel"><h2>Plot a function</h2>
+<label for="gp-expr">Function: y =</label>
+<input type="text" id="gp-expr" value="x^2" autocomplete="off" spellcheck="false" aria-describedby="gp-help">
+<p class="muted" id="gp-help">Use x as the variable, ^ for powers, and sin, cos, tan, abs, sqrt, ln, log, pi and e. Examples: 2*x+3, x^2-4, sin(x).</p>
+<div class="row">
+<label for="gp-xmin">x from
+<input type="number" id="gp-xmin" inputmode="decimal" step="any" value="-10"></label>
+<label for="gp-xmax">x to
+<input type="number" id="gp-xmax" inputmode="decimal" step="any" value="10"></label>
+</div>
+<br><button type="button" id="gp-plot">Plot</button>
+<button type="button" class="secondary" data-preset="x">y = x</button>
+<button type="button" class="secondary" data-preset="x^2">y = x²</button>
+<button type="button" class="secondary" data-preset="2*x+3">y = 2x + 3</button>
+<button type="button" class="secondary" data-preset="sin(x)">y = sin(x)</button>
+<br>
+<button type="button" class="secondary" id="gp-zoom-in">Zoom in</button>
+<button type="button" class="secondary" id="gp-zoom-out">Zoom out</button>
+<button type="button" class="secondary" id="gp-pan-left">← Pan left</button>
+<button type="button" class="secondary" id="gp-pan-right">Pan right →</button>
+<p id="gp-note" aria-live="polite">Showing y = x^2 for x from -10 to 10.</p>
+<canvas id="gp-canvas" width="760" height="440" role="img" aria-label="Graph of the function you typed, with labelled x and y axes"></canvas>
+</section>
+
+<section class="panel"><h2>What to notice</h2><ul>
+<li><strong>y = x</strong> is a straight line through the origin, going up one step for every step across.</li>
+<li><strong>y = x²</strong> is a curve (a parabola). It touches zero at x = 0 and rises on both sides — squaring makes negatives positive.</li>
+<li><strong>y = 2x + 3</strong> is a straight line that crosses the y-axis at 3 and rises two steps for every step across.</li>
+<li><strong>y = sin(x)</strong> is a wave that repeats, rising and falling between −1 and 1.</li>
+</ul></section>
+
+<section class="panel"><h2>Learn the idea first</h2><p>Graphs and functions are explained step by step in these lessons:</p><ul>
+<li><a href="/math/grade-6/data-and-graphs">Data and Graphs</a> — Grade 6 Maths</li>
+<li><a href="/math/grade-8/linear-functions-and-graphs">Linear Functions and Graphs</a> — Grade 8 Maths</li>
+<li><a href="/math/grade-8/scatter-plots-and-data-relationships">Scatter Plots and Data Relationships</a> — Grade 8 Maths</li>
+</ul><p><a href="/tools/">All tools</a> · <a href="/">Learnora home</a></p></section>
+</main>
+<footer><strong>Learnora</strong><br>Learn Better. Practice Smarter.<br><a href="/">Home</a> · <a href="/about">About</a> · <a href="/editorial-policy">Editorial Policy</a> · <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a></footer>
+<script src="/scripts/tools/graph-plotter.js" defer></script>
+</body></html>
