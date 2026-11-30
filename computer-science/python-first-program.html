@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173B63">
+<meta name="description" content="Python for kids: write your first program step by step — install Python, open IDLE, print your name, run your code, save it as a file and fix your first error.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://learnora-ab2.pages.dev/computer-science/python-first-program">
+<meta property="og:title" content="Python for Kids: Your First Program | Learnora">
+<meta property="og:description" content="Install Python, open IDLE, print your name, run your first program and fix your first error — a step-by-step first lesson.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://learnora-ab2.pages.dev/computer-science/python-first-program">
+<title>Python for Kids: Your First Program | Computer Science | Learnora</title>
+<style>
+:root{--navy:#173b63;--teal:#117454;--teal-light:#e9f6f0;--ink:#263445;--muted:#536575;--bg:#f4f7fb;--line:#e1e8f0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Arial,Helvetica,sans-serif}a{color:var(--teal)}
+header,footer{background:#fff;border-bottom:1px solid var(--line);padding:15px 20px}footer{border-top:1px solid var(--line);border-bottom:0;text-align:center;color:var(--muted)}
+.nav{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.brand{color:var(--navy);font-size:25px;font-weight:800;text-decoration:none}.nav-links{display:flex;gap:16px;flex-wrap:wrap}.nav-links a{text-decoration:none;color:var(--navy);font-weight:600}
+main{max-width:900px;margin:35px auto;padding:0 18px}.breadcrumb{color:var(--muted);font-size:14px;margin-bottom:20px}.breadcrumb a{text-decoration:underline;text-underline-offset:2px}
+.hero,.section{background:#fff;border:1px solid var(--line);border-radius:15px;padding:clamp(19px,4vw,26px);margin-bottom:22px}.hero{border-top:5px solid var(--teal)}.tag{display:inline-block;background:var(--teal-light);color:#116548;border-radius:30px;padding:4px 12px;font-size:13px;font-weight:700}
+h1,h2,h3{color:var(--navy);line-height:1.3}h1{font-size:clamp(30px,5vw,42px);margin:13px 0}h2{font-size:25px;margin-top:0}h3{font-size:19px}.muted{color:var(--muted)}li{margin:7px 0}
+.example{border-left:4px solid var(--teal);padding:13px 17px;background:#f3faf7;border-radius:7px;margin:15px 0}.mistake{background:#fff8e9;border-left:4px solid #d99b28;padding:13px 16px;border-radius:7px;margin:12px 0}
+.math-step{display:grid;grid-template-columns:minmax(105px,150px) 1fr;gap:12px;padding:10px 13px;margin:8px 0;background:#f1f6fb;border-radius:8px}.math-step strong{color:var(--navy)}.equation{font-size:1.15rem;font-weight:750;letter-spacing:.2px}
+table{width:100%;border-collapse:collapse;margin:15px 0}th,td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f1f6fb;color:var(--navy)}
+button{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:11px 17px;font-weight:700;font-size:15px;cursor:pointer}button:hover{filter:brightness(.93)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #78aef0;outline-offset:3px}
+.quiz-question{padding:18px 0;border-bottom:1px solid var(--line)}.quiz-question label{display:block;margin:8px 0;padding:8px 12px;border-radius:7px;cursor:pointer}.quiz-question label:hover{background:#f2f6fa}.quiz-question input{margin-right:8px}
+.quiz-feedback{margin-top:12px;padding:11px 13px;border-radius:8px;font-size:14px}.quiz-feedback.correct{background:#e8f6ed;color:#126239}.quiz-feedback.incorrect{background:#fff0f0;color:#a32828}.quiz-feedback.unanswered{background:#fff8e9;color:#79551b}
+#quiz-result{display:none;background:#f1f6fb;border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:20px;text-align:center}.score-number{font-size:38px;font-weight:800;color:var(--navy)}.progress-track{height:12px;background:#dfe7ef;border-radius:20px;overflow:hidden;margin:14px 0}.progress-fill{height:100%;width:0;background:var(--teal);transition:width .3s}
+.worksheet{background:#fff;border:2px dashed #aab8c8;padding:22px;border-radius:10px}.write-line{display:block;border-bottom:1px solid #9aa8b8;height:25px}
+@media(max-width:600px){.nav{align-items:flex-start}.nav-links{width:100%;gap:12px}.math-step{grid-template-columns:1fr;gap:3px}table{font-size:14px}th,td{padding:8px}}
+@media print{header,footer,.no-print,.breadcrumb{display:none!important}body{background:#fff}main{margin:0 auto;max-width:100%}.hero,.section{box-shadow:none}.worksheet{border:0}}
+
+fieldset.question,fieldset.quiz-question{border:0;min-width:0}
+fieldset.question>legend,fieldset.quiz-question>legend{display:block;width:100%;font-weight:700;margin:0 0 8px;padding:0}
+</style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/learnora-design.css">
+</head>
+<body><header><nav class="nav" aria-label="Main navigation"><a class="brand" href="/"><img src="/favicon.svg" alt="Learnora" width="26" height="26" style="vertical-align:-6px;margin-right:7px">Learnora</a><div class="nav-links"><a href="/">Home</a><a href="/#subjects">Subjects</a><a href="/#resources">Resources</a><a href="/computer-science/">All Computer Science</a></div></nav></header><main><div class="breadcrumb"><a href="/">Home</a> / <a href="/computer-science/">Computer Science</a> / Python for Kids: Your First Program</div><section class="hero"><span class="tag">COMPUTER SCIENCE · GRADES 6–8 · PYTHON</span><h1>Python for Kids: Your First Program</h1><p>Python is a programming language that lets you tell a computer what to do. In this lesson you will install Python, open its editor, write a program that prints your name, run it, and fix the first error you meet — the same steps every programmer starts with.</p><p class="muted">Learning time: approximately 25–30 minutes · Beginner level</p></section><section class="section"><h2>What You Will Learn</h2><ul>
+<li>Install Python on your computer and open IDLE, its built-in editor.</li>
+<li>Write and run a program that prints your name on the screen.</li>
+<li>Explain what print() does and how it shows text, numbers and calculations.</li>
+<li>Save a program in a file and run it again whenever you like.</li>
+<li>Read an error message and fix the two most common first-program errors.</li>
+</ul></section><section class="section"><h2>1. What Is Python?</h2>
+<p>Python is a <strong>programming language</strong> — a set of words and symbols that a computer can understand. When you write a program in Python, you are writing a list of instructions, one after another, and the computer follows them in order. Python is a good first language because its instructions read almost like English: <code>print("Hello")</code> does exactly what it says.</p>
+<p>A <strong>program</strong> is a file that holds those instructions. You write it in an editor, save it, and then ask Python to run it. Running a program means Python reads each line from the top and does what it says. If a line does not make sense, Python stops and shows you an error message — that is normal, and this lesson will teach you how to read one.</p>
+<p>People use Python for all sorts of real jobs: scientists use it to work with data, web developers use it to build websites, and game makers use it to build games. The program you write today is small — it prints your name — but it uses the same tools those professionals use: an editor, the <code>print()</code> function, and the run button.</p>
+<div class="example"><strong>Worked example 1 — your very first line.</strong> Type this line and run it:</div>
+<pre class="example" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>print("Hello, World!")</code></pre>
+<p>Python shows: <code>Hello, World!</code> Check: the words inside the quotation marks are exactly the words that appear on the screen. Programmers traditionally make "Hello, World!" their first program, because it proves that everything is working: the editor, Python itself, and you.</p></section><section class="section"><h2>2. Installing Python and Opening IDLE</h2>
+<p>Before you can write a program, Python has to be on your computer. Go to the Python downloads page at python.org with an adult's help, download the installer for your computer, and run it. On Windows, tick the box that says "Add Python to PATH" before you click Install — that box lets you start Python easily later. On a Mac, open the downloaded file and follow the installer steps. On many school computers Python is already installed, so ask your teacher first.</p>
+<p>Python comes with a free editor called <strong>IDLE</strong> (short for Integrated Development and Learning Environment). IDLE has two windows you will use. The <strong>Shell</strong> is a window where you can type one line at a time and see the answer straight away — it is perfect for trying things out. The <strong>editor</strong> is where you write a whole program and save it as a file.</p>
+<p>To open IDLE on Windows, press the Start button and type IDLE, then click the IDLE app. On a Mac, open the Python folder in Applications and double-click IDLE. You should see a Shell window with a line like <code>Python 3.13.0</code> and a prompt that looks like <code>&gt;&gt;&gt;</code>. That prompt means Python is ready and waiting for your first instruction.</p>
+<p>If the Shell does not open, do not panic: check that the install finished, and try opening IDLE once more. A common cause is that the installer was closed too early. Re-running the installer usually fixes it.</p></section><section class="section"><h2>3. Your First Line: print()</h2>
+<p>The instruction <code>print()</code> tells Python to show something on the screen. Whatever you put between the brackets is what appears. Text must sit inside quotation marks, so Python knows where the text starts and ends. The quotation marks themselves are not printed — only what is between them.</p>
+<p>Try it in the Shell first. Click in the Shell window, type the line below after the <code>&gt;&gt;&gt;</code> prompt, and press Enter:</p>
+<pre class="example" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>print("My name is Zara.")</code></pre>
+<p>Python answers straight away: <code>My name is Zara.</code> Now try three lines, one after another, to print three lines of output:</p>
+<pre class="example" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>print("My name is Zara.")
+print("I am 12 years old.")
+print("I love coding!")</code></pre>
+<p>Output: <code>My name is Zara.</code> then <code>I am 12 years old.</code> then <code>I love coding!</code> Check: each <code>print()</code> line makes one line on the screen, in the same order you typed them. Use your own name and your own age — the program is yours.</p>
+<div class="example"><strong>Worked example 2 — print your name.</strong> Ayesha writes a program that introduces her: <code>print("Hello! My name is Ayesha.")</code> Output: <code>Hello! My name is Ayesha.</code> Check: the output matches the text inside the quotes, character for character, including the exclamation mark.</div></section><section class="section"><h2>4. Printing Numbers and Calculations</h2>
+<p><code>print()</code> can show numbers too, and it can work out a calculation before it prints. When you write <code>print(3 + 4)</code>, Python first adds 3 and 4 to get 7, and then prints 7. Numbers do not need quotation marks — in fact, putting them in quotes changes them into text, which is a different thing (you will meet that properly in the next lesson).</p>
+<p>This is useful in real life. Imagine a scoreboard program for a game: after each round, the program adds the points and prints the total. Or a shop till: the program adds the prices and prints what the customer owes. The computer does the arithmetic so you do not have to.</p>
+<div class="example"><strong>Worked example 3 — a calculation inside print().</strong></div>
+<pre class="example" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>print("2 + 3 =", 2 + 3)</code></pre>
+<p>Python works out 2 + 3 = 5, then prints <code>2 + 3 = 5</code>. Check: the part in quotes is printed as text, and the calculation is printed as its answer. Notice the comma: it separates the two things you want printed.</p>
+<div class="example"><strong>Worked example 4 — a scoreboard total.</strong> In a game, Sara scores 10 points in round one and 5 points in round two. Her program prints the total:</div>
+<pre class="example" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>print("Total score:", 10 + 5)</code></pre>
+<p>Output: <code>Total score: 15</code>. Check: 10 + 5 = 15, and the label in quotes tells the reader what the number means. A bare 15 on the screen would be confusing; the label makes it clear.</p></section><section class="section"><h2>5. Printing More Than One Thing</h2>
+<p>One <code>print()</code> can show several things at once if you separate them with commas. Python puts a space between each one. So <code>print("I am", 12, "years old.")</code> prints <code>I am 12 years old.</code> — the text, the number, and the text again, joined with spaces.</p>
+<p>This is handy when a sentence mixes words and numbers. A birthday program might print how old someone will be next year: <code>print("Next year I will be", 12 + 1)</code> prints <code>Next year I will be 13</code>. Python does the sum 12 + 1 = 13 first, then joins everything together.</p>
+<div class="example"><strong>Worked example 5 — words and a number together.</strong></div>
+<pre class="example" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>print("I am", 12, "years old.")</code></pre>
+<p>Output: <code>I am 12 years old.</code> Check: there are three items separated by commas, and Python puts one space between each pair. Count the spaces in the output: one after "am" and one after "12".</p>
+<p>A common surprise: <code>print("5" + "6")</code> prints <code>56</code>, not 11, because the quotes make them text, and joining two pieces of text sticks them together. That is a story for the next lesson — for now, remember that quotes mean text and no quotes means a number.</p></section><section class="section"><h2>6. Saving Your Program and Running It Again</h2>
+<p>Typing in the Shell is great for trying things out, but the lines disappear when you close the window. To keep a program, write it in the editor and save it as a file. In IDLE, choose File, then New File. A blank editor window opens. Type your program there — for example:</p>
+<pre class="example" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>print("Hello, World!")
+print("My favourite colour is blue.")</code></pre>
+<p>Save it with File, then Save As, and give it a name that ends in <code>.py</code>, such as <code>my_first_program.py</code>. The <code>.py</code> ending tells the computer this file holds Python code. Save it in a folder you can find again, such as Documents.</p>
+<p>To run the saved program, press F5 or choose Run, then Run Module. IDLE switches to the Shell and shows the output:</p>
+<pre class="example" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>Hello, World!
+My favourite colour is blue.</code></pre>
+<p>Check: both lines printed, in order, exactly as written. Now you can change the program, save it again, and press F5 to see the new output. That cycle — change, save, run, check — is how every program is built, from a first program to a game.</p></section><section class="section"><h2>7. When Something Goes Wrong: Reading Errors</h2>
+<p>Every programmer meets error messages, usually in the first hour. An error is not a failure — it is Python telling you exactly what it did not understand. The message always has two useful parts: the kind of error, and the line number where Python got stuck.</p>
+<p>The most common first error is a missing quotation mark. If you type <code>print("Hello, World!)</code> and forget the closing quote, Python shows <code>SyntaxError: unterminated string literal</code>. A <strong>syntax error</strong> means the code is not written in a way Python can read — like a sentence with no full stop. The fix is to add the missing quote at the end.</p>
+<div class="example"><strong>Worked example 6 — fixing the missing quote.</strong> Wrong: <code>print("Hello, World!)</code> gives a SyntaxError. Fixed: <code>print("Hello, World!")</code> prints <code>Hello, World!</code> Check: count the quotation marks — there must be two, one at each end of the text.</div>
+<p>The second common error is a capital letter in the wrong place. Python is case-sensitive: <code>Print</code> and <code>print</code> are different words to Python. Typing <code>Print("Hello, World!")</code> gives <code>NameError: name 'Print' is not defined</code>, because Python only knows the lowercase <code>print</code>. The fix is to use a lowercase p.</p>
+<p>A third common error is a missing bracket: <code>print("Hello, World!"</code> with no closing bracket also gives a SyntaxError. When you see an error, read the last line of the message first — it names the problem — then look at the line number and check that line for a missing quote, bracket, or a capital letter.</p></section><section class="section"><h2>Common Mistakes to Avoid</h2>
+<div class="mistake"><strong>Mistake 1: Forgetting the closing quotation mark.</strong> Wrong: <code>print("Hello)</code>. Correct: <code>print("Hello")</code> — every opening quote needs a closing quote.</div>
+<div class="mistake"><strong>Mistake 2: Using a capital letter for print.</strong> Wrong: <code>Print("Hello")</code>. Correct: <code>print("Hello")</code> — Python commands are lowercase.</div>
+<div class="mistake"><strong>Mistake 3: Forgetting the closing bracket.</strong> Wrong: <code>print("Hello"</code>. Correct: <code>print("Hello")</code> — every opening bracket needs a closing bracket.</div>
+<div class="mistake"><strong>Mistake 4: Putting numbers in quotes when you want a calculation.</strong> Wrong: <code>print("3" + "4")</code> prints 34 as text. Correct: <code>print(3 + 4)</code> prints 7.</div>
+<div class="mistake"><strong>Mistake 5: Typing code in the Shell and expecting it to be saved.</strong> Wrong: typing a program only in the Shell, then closing IDLE. Correct: write the program in a new editor window and save it as a <code>.py</code> file.</div>
+<div class="mistake"><strong>Mistake 6: Saving the file without the .py ending.</strong> Wrong: saving as <code>my_program</code> with no ending. Correct: save as <code>my_program.py</code> so Python knows it is a program.</div></section><section class="section"><h2>Worked examples</h2><p>Each example is worked through step by step, with a check at the end. Cover the answer, try it yourself in IDLE, then compare.</p><ol class="examples">
+<li><strong>Print a greeting.</strong> <code>print("Good morning!")</code> Output: <code>Good morning!</code> <strong>Check:</strong> the output matches the text inside the quotes exactly.</li>
+<li><strong>Print your age.</strong> <code>print("I am", 11, "years old.")</code> Output: <code>I am 11 years old.</code> <strong>Check:</strong> Python puts a space between each item separated by a comma.</li>
+<li><strong>Add two numbers.</strong> <code>print(15 + 25)</code> Output: <code>40</code>. <strong>Check:</strong> 15 + 25 = 40.</li>
+<li><strong>Multiply for a total.</strong> A pack of pencils costs 6 pounds and Sara buys 7 packs. <code>print("Total:", 6 * 7)</code> Output: <code>Total: 42</code>. <strong>Check:</strong> 6 × 7 = 42.</li>
+<li><strong>Subtract to find change.</strong> You pay with 20 pounds for a book that costs 13 pounds. <code>print("Change:", 20 - 13)</code> Output: <code>Change: 7</code>. <strong>Check:</strong> 20 − 13 = 7.</li>
+<li><strong>Repeat a word.</strong> <code>print("Rain" * 2)</code> Output: <code>RainRain</code>. <strong>Check:</strong> the text is repeated twice, with no space added.</li>
+<li><strong>Order of operations.</strong> <code>print(3 * 4 - 2)</code> Output: <code>10</code>. <strong>Check:</strong> multiplication first: 3 × 4 = 12, then 12 − 2 = 10.</li>
+<li><strong>Two lines, one program.</strong> <code>print("Cats", "and", "dogs")</code> then <code>print("I like both!")</code> Output: <code>Cats and dogs</code> then <code>I like both!</code> <strong>Check:</strong> the first line joins three items with spaces; the second line prints on its own line.</li>
+</ol></section><section class="section"><h2>Practice Exercises</h2><p>Try each question on paper or in IDLE before opening the answers.</p><ol>
+<li>Write a line of Python that prints your name.</li>
+<li>Write a program of three print() lines that introduces you: your name, your age and your favourite animal.</li>
+<li>Predict the output of: <code>print(3 + 4)</code></li>
+<li>Predict the output of: <code>print("ha" * 3)</code></li>
+<li>Predict the output of: <code>print(10 - 4)</code></li>
+<li>Predict the output of: <code>print("5" + "6")</code> and explain why it is not 11.</li>
+<li>Predict the output of: <code>print(2 * 3 + 1)</code></li>
+<li>A shop sells notebooks for 4 pounds each. Write a line that prints the cost of 5 notebooks, with a label.</li>
+<li>You have 100 pounds and spend 37 pounds. Write a line that prints how much money is left, with a label.</li>
+<li>What is wrong with this line, and how do you fix it? <code>print("Hello, World!)</code></li>
+<li>What is wrong with this line, and how do you fix it? <code>Print("Good morning")</code></li>
+<li>Write a program that prints "Good", "morning!" on one line using two items, then prints the answer to 9 − 2 × 3 on the next line.</li>
+</ol><details><summary><strong>Show practice answers and working</strong></summary><ol>
+<li>For example: <code>print("My name is Zara.")</code> — use your own name inside the quotes.</li>
+<li>For example: <code>print("My name is Zara.")</code>, <code>print("I am 12 years old.")</code>, <code>print("My favourite animal is a cat.")</code> — each print() makes one line.</li>
+<li>7. Python adds 3 + 4 before printing.</li>
+<li>hahaha. The text "ha" is repeated three times.</li>
+<li>6. Python subtracts 4 from 10 before printing.</li>
+<li>56. The quotes make them text, so + joins the two pieces of text instead of adding numbers.</li>
+<li>7. Multiplication first: 2 × 3 = 6, then 6 + 1 = 7.</li>
+<li><code>print("Cost:", 4 * 5)</code> prints <code>Cost: 20</code>. Check: 4 × 5 = 20.</li>
+<li><code>print("Money left:", 100 - 37)</code> prints <code>Money left: 63</code>. Check: 100 − 37 = 63.</li>
+<li>The closing quotation mark is missing. Fixed: <code>print("Hello, World!")</code>. The error is a SyntaxError.</li>
+<li><code>Print</code> has a capital P, but Python only knows lowercase <code>print</code>. Fixed: <code>print("Good morning")</code>. The error is a NameError.</li>
+<li><code>print("Good", "morning!")</code> prints <code>Good morning!</code>, then <code>print(9 - 2 * 3)</code> prints 3. Check: 2 × 3 = 6, then 9 − 6 = 3.</li>
+</ol></details></section><section class="section" id="quiz"><h2>Test Your Understanding</h2><p>Choose one answer for each question, then select Check Answers. Each question is worth one point.</p><form id="quiz-form"><fieldset class="quiz-question" data-question="q1"><legend>1. What does print("Hello") do?</legend><label><input type="radio" name="q1" value="a"> A. It saves the text in a file</label><label><input type="radio" name="q1" value="b"> B. It shows the text on the screen</label><label><input type="radio" name="q1" value="c"> C. It deletes the text</label><div class="quiz-feedback" hidden aria-live="polite"></div></fieldset><fieldset class="quiz-question" data-question="q2"><legend>2. What is the output of print(4 * 5)?</legend><label><input type="radio" name="q2" value="a"> A. 9</label><label><input type="radio" name="q2" value="b"> B. 45</label><label><input type="radio" name="q2" value="c"> C. 20</label><div class="quiz-feedback" hidden aria-live="polite"></div></fieldset><fieldset class="quiz-question" data-question="q3"><legend>3. Which file ending should a saved Python program have?</legend><label><input type="radio" name="q3" value="a"> A. .txt</label><label><input type="radio" name="q3" value="b"> B. .py</label><label><input type="radio" name="q3" value="c"> C. .doc</label><div class="quiz-feedback" hidden aria-live="polite"></div></fieldset><fieldset class="quiz-question" data-question="q4"><legend>4. True or false? Python treats Print and print as the same word.</legend><label><input type="radio" name="q4" value="a"> A. True</label><label><input type="radio" name="q4" value="b"> B. False</label><div class="quiz-feedback" hidden aria-live="polite"></div></fieldset><fieldset class="quiz-question" data-question="q5"><legend>5. Find the mistake. A student writes: Step 1 — print("My name is Zara.") Step 2 — print("I am 12 years old.) Step 3 — print("I love coding!") Which step is wrong?</legend><label><input type="radio" name="q5" value="a"> A. Step 1</label><label><input type="radio" name="q5" value="b"> B. Step 2</label><label><input type="radio" name="q5" value="c"> C. Step 3</label><div class="quiz-feedback" hidden aria-live="polite"></div></fieldset><div class="no-print" style="margin-top:20px"><button type="submit">Check Answers</button></div></form><div id="quiz-result" aria-live="polite"><div class="score-number" id="score-number"></div><div id="score-message"></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div><p id="score-detail"></p><button type="button" id="retake-quiz" class="no-print">Retake Quiz</button></div></section><section class="random-quiz" id="random-quiz" data-slug="computer-science-python-first-program"><h2>Try a New Random Quiz</h2><p>Ten fresh questions, drawn from 24 practice questions for this lesson — a different set every day, and a new set whenever you press “New questions”. Your answers stay on this device; nothing is sent anywhere. <a href="/how-to-use/">Learn how to use this quiz</a>.</p><p class="rq-note">This random quiz needs JavaScript. Turn JavaScript on to use it — the five-question quiz above works without it.</p><div id="rq-score" class="rq-score" aria-live="polite"></div><div id="rq-questions"></div><div id="rq-final" class="rq-score" aria-live="polite" hidden></div><p class="no-print"><button type="button" id="rq-print-quiz">Print this quiz</button></p></section><section class="section"><h2>Free Printable Worksheet</h2><p>Print this worksheet or save it as a PDF for extra practice.</p><div class="worksheet"><h3>Learnora — Computer Science · Grades 6–8</h3><h2>Python for Kids: Your First Program Worksheet</h2><p>Name: __________________________ Date: _______________</p><p><strong>Instructions:</strong> Write the code or the output for each question. Try them in IDLE afterwards to check.</p><ol>
+<li>Write a line of Python that prints "Welcome to coding!"<span class="write-line"></span><span class="write-line"></span></li>
+<li>Predict the output of: <code>print(6 * 7)</code><span class="write-line"></span><span class="write-line"></span></li>
+<li>Predict the output of: <code>print("abc" * 2)</code><span class="write-line"></span><span class="write-line"></span></li>
+<li>Predict the output of: <code>print(5 - 8)</code><span class="write-line"></span><span class="write-line"></span></li>
+<li>Predict the output of: <code>print(2 ** 3)</code><span class="write-line"></span><span class="write-line"></span></li>
+<li>A ticket costs 8 pounds. Write a line that prints the cost of 6 tickets, with a label.<span class="write-line"></span><span class="write-line"></span></li>
+<li>Write a two-line program: first print your favourite food, then print the answer to 20 / 4.<span class="write-line"></span><span class="write-line"></span></li>
+<li>What is wrong with this line, and how do you fix it? <code>print("Goodbye!"</code><span class="write-line"></span><span class="write-line"></span></li>
+</ol><p><strong>Keep practising — you are making progress!</strong></p><p class="muted">Learnora — Learn Better. Practice Smarter.</p></div><div class="no-print" style="margin-top:18px"><button type="button" id="print-worksheet">Print Worksheet / Save as PDF</button></div><details class="no-print" style="margin-top:20px"><summary><strong>Teacher / Parent Answer Key</strong></summary><ol>
+<li><code>print("Welcome to coding!")</code></li>
+<li>42. Check: 6 × 7 = 42.</li>
+<li>abcabc. The text "abc" is repeated twice.</li>
+<li>-3. Check: 5 − 8 = −3.</li>
+<li>8. Check: 2³ = 2 × 2 × 2 = 8.</li>
+<li><code>print("Cost:", 8 * 6)</code> prints <code>Cost: 48</code>. Check: 8 × 6 = 48.</li>
+<li>For example: <code>print("My favourite food is pizza.")</code> then <code>print(20 / 4)</code> prints 5.0. Check: 20 ÷ 4 = 5, and division always gives a decimal answer in Python.</li>
+<li>The closing bracket is missing. Fixed: <code>print("Goodbye!")</code>. The error is a SyntaxError.</li>
+</ol></details></section><section class="section"><h2>Sources and further reading</h2><ul>
+<li><a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">Python.org — Download Python</a>. The official place to download Python for Windows, Mac and other computers.</li>
+<li><a href="https://docs.python.org/3/library/idle.html" target="_blank" rel="noopener noreferrer">Python documentation — IDLE, Python editor and shell</a>. How IDLE works, including the Shell, the editor and running a file.</li>
+<li><a href="https://docs.python.org/3/tutorial/introduction.html" target="_blank" rel="noopener noreferrer">Python documentation — An Informal Introduction to Python</a>. Numbers, text and first steps with the interpreter, with examples you can try.</li>
+<li><a href="https://docs.python.org/3/library/functions.html" target="_blank" rel="noopener noreferrer">Python documentation — Built-in Functions</a>. The reference for print() and input(), which this lesson and the next one use.</li>
+</ul><p>These independent resources support further study; they do not imply formal alignment with any one national curriculum. Learnora's lesson is curriculum-neutral.</p></section><section class="section"><h2>What you can do now</h2><ul>
+<li>You can now install Python and open IDLE on your own computer.</li>
+<li>You can now write and run a program that prints your name and other text.</li>
+<li>You can now use print() to show text, numbers and the answer to a calculation.</li>
+<li>You can now save a program as a .py file and run it again with F5.</li>
+<li>You can now read an error message and fix a missing quote, bracket or capital letter.</li>
+</ul><p>Next step: learn how programs remember things in <a href="/computer-science/python-basics">Python Variables, Input and Output</a>.</p></section><section class="section"><h2>Lesson Summary</h2><ul>
+<li>Python is a programming language: you write instructions and the computer follows them in order.</li>
+<li>IDLE is Python's built-in editor. The Shell tries one line at a time; the editor holds a saved program.</li>
+<li>print() shows text, numbers and calculations on the screen.</li>
+<li>Text goes inside quotation marks; numbers do not need them.</li>
+<li>Save a program as a .py file and run it with F5.</li>
+<li>Error messages name the problem and the line — read the last line first, then fix the quote, bracket or capital letter.</li>
+</ul></section><section class="section"><h2>Continue Learning</h2><ul>
+<li><a href="/computer-science/python-basics">Next: Python Variables, Input and Output</a></li>
+<li><a href="/computer-science/algorithms">Computer Science: Algorithms and Flowcharts</a></li>
+<li><a href="/computer-science/">All Computer Science Lessons</a></li>
+<li><a href="#random-quiz">Try a new random quiz</a></li>
+</ul></section></main><p class="muted">Educational note: This is a curriculum-neutral lesson for Grades 6–8. Teachers and parents can adapt examples and practice to their local curriculum.</p><footer><strong>Learnora</strong><br>Learn Better. Practice Smarter.<br><a href="/">Home</a> · <a href="/computer-science/">All Computer Science</a> · <a href="/about">About</a><p><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a></p></footer><script src="/scripts/pages/computer-science-python-first-program.js" defer></script>
+<script src="/scripts/quiz-banks/computer-science-python-first-program-bank.js" defer></script>
+<script src="/scripts/quiz-engine.js" defer></script>
+</body>
+</html>
