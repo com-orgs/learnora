@@ -1,1 +1,33 @@
-(function(){'use strict';const answers={"q1":{"answer":1,"explanation":"The predicate tells what the subject does or is.","correctText":"B. Predicate"},"q2":{"answer":2,"explanation":"An interrogative sentence asks a question and ends with a question mark.","correctText":"C. Where is the station?"},"q3":{"answer":2,"explanation":"Because the road was wet does not express a complete thought by itself.","correctText":"C. Because the road was wet"},"q4":{"answer":1,"explanation":"A compound sentence joins at least two independent clauses.","correctText":"B. Compound sentence"},"q5":{"answer":2,"explanation":"The sentence contains one independent clause and a dependent clause introduced by while.","correctText":"C. The baby slept while the rain fell."}};const form=document.getElementById('quiz-form');const result=document.getElementById('quiz-result');if(!form||!result)return;form.addEventListener('submit',function(e){e.preventDefault();let score=0;Object.keys(answers).forEach(function(k){const selected=form.querySelector('input[name="'+k+'"]:checked');const feedback=document.getElementById('feedback-'+k);const item=answers[k];if(selected&&Number(selected.value)===item.answer){score++;feedback.textContent='Correct. '+item.explanation;feedback.style.color='#126239';}else{feedback.textContent='Not quite. Correct answer: '+item.correctText+'. '+item.explanation;feedback.style.color='#9a4b24';}});result.textContent='Your score: '+score+' out of 5 ('+(score*20)+'%). Review the explanations, then try again.';});document.getElementById('retake').addEventListener('click',function(){form.reset();Object.keys(answers).forEach(function(k){const feedback=document.getElementById('feedback-'+k);feedback.textContent='';feedback.removeAttribute('style');});result.textContent='';});document.getElementById('print').addEventListener('click',function(){window.print();});})();
+(function(){
+"use strict";
+const answers={
+q1:{correct:"b",correctText:"B. Predicate",explanation:"The predicate tells what the subject does or is."},
+q2:{correct:"c",correctText:"C. Where is the station?",explanation:"An interrogative sentence asks a question and ends with a question mark."},
+q3:{correct:"c",correctText:"C. Because the road was wet",explanation:"Because the road was wet does not express a complete thought by itself."},
+q4:{correct:"b",correctText:"B. Compound sentence",explanation:"A compound sentence joins at least two independent clauses."},
+q5:{correct:"c",correctText:"C. The baby slept while the rain fell.",explanation:"The sentence contains one independent clause and a dependent clause introduced by while."}
+};
+const form=document.getElementById("quiz-form"),result=document.getElementById("quiz-result");
+const scoreNumber=document.getElementById("score-number"),scoreMessage=document.getElementById("score-message"),scoreDetail=document.getElementById("score-detail"),progressFill=document.getElementById("progress-fill"),retakeButton=document.getElementById("retake-quiz"),printButton=document.getElementById("print-worksheet");
+if(form&&result&&scoreNumber&&scoreMessage&&scoreDetail&&progressFill&&retakeButton){
+form.addEventListener("submit",function(event){
+event.preventDefault();let score=0,answered=0;
+Object.keys(answers).forEach(function(name){
+const item=answers[name],question=form.querySelector('[data-question="'+name+'"]'),selected=form.querySelector('input[name="'+name+'"]:checked'),feedback=question&&question.querySelector(".quiz-feedback");
+if(!feedback)return;feedback.hidden=false;feedback.className="quiz-feedback";
+if(!selected){feedback.classList.add("unanswered");feedback.textContent="Not answered. Correct answer: "+item.correctText+". "+item.explanation;return;}
+answered++;if(selected.value===item.correct){score++;feedback.classList.add("correct");feedback.textContent="Correct! "+item.explanation;}
+else{feedback.classList.add("incorrect");feedback.textContent="Incorrect. Correct answer: "+item.correctText+". "+item.explanation;}
+});
+const total=Object.keys(answers).length,percent=Math.round(score/total*100);
+scoreNumber.textContent=score+" / "+total;scoreDetail.textContent=percent+"% correct · "+answered+" of "+total+" questions answered.";progressFill.style.width=percent+"%";
+scoreMessage.textContent=score===total?"Excellent! Perfect score.":score>=4?"Great work! Review the explanations to strengthen your skills.":score>=3?"Good effort! Review the lesson and try again.":"Keep practising! Work through the examples and try again.";
+result.style.display="block";
+});
+retakeButton.addEventListener("click",function(){
+form.reset();form.querySelectorAll(".quiz-feedback").forEach(function(feedback){feedback.hidden=true;feedback.textContent="";feedback.className="quiz-feedback";});
+scoreNumber.textContent="0 / 5";scoreMessage.textContent="";scoreDetail.textContent="0% correct · 0 of 5 questions answered.";progressFill.style.width="0%";result.style.display="none";
+});
+}
+if(printButton){printButton.addEventListener("click",function(){window.print();});}
+})();

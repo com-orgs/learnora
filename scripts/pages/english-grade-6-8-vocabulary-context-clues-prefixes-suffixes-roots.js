@@ -1,35 +1,33 @@
-(()=>{"use strict";
+(function(){
+"use strict";
 const answers={
-q1:{correct:"1",label:"B. Very dry",why:"The sentence says the land received almost no rain, which explains that arid means very dry."},
-q2:{correct:"2",label:"C. Again",why:"The prefix re- means again, so rewrite means to write again."},
-q3:{correct:"1",label:"B. Kindness",why:"The suffix -ness forms a noun naming a state or quality."},
-q4:{correct:"0",label:"A. Life",why:"The root bio means life and appears in words such as biology and biography."},
-q5:{correct:"2",label:"C. Check a reliable reference and reread the sentence",why:"Context clues give a likely meaning; a dictionary and rereading help confirm the meaning that fits."}
+q1:{correct:"b",correctText:"B. Very dry",explanation:"The sentence says the land received almost no rain, which explains that arid means very dry."},
+q2:{correct:"c",correctText:"C. Again",explanation:"The prefix re- means again, so rewrite means to write again."},
+q3:{correct:"b",correctText:"B. Kindness",explanation:"The suffix -ness forms a noun naming a state or quality."},
+q4:{correct:"a",correctText:"A. Life",explanation:"The root bio means life and appears in words such as biology and biography."},
+q5:{correct:"c",correctText:"C. Check a reliable reference and reread the sentence",explanation:"Context clues give a likely meaning; a dictionary and rereading help confirm the meaning that fits."}
 };
-const form=document.getElementById("quiz-form");
-const result=document.getElementById("quiz-result");
-const retake=document.getElementById("retake");
-if(form&&result&&retake){
-form.addEventListener("submit",event=>{
-event.preventDefault();
-let score=0,answered=0;
-Object.entries(answers).forEach(([name,item])=>{
-const selected=form.querySelector('input[name="'+name+'"]:checked');
-const feedback=document.getElementById("feedback-"+name);
-if(!feedback)return;
-if(!selected){feedback.textContent="Not answered. Correct answer: "+item.label+". "+item.why;return;}
-answered++;
-if(selected.value===item.correct){score++;feedback.textContent="Correct! "+item.why;}
-else{feedback.textContent="Not quite. Correct answer: "+item.label+". "+item.why;}
+const form=document.getElementById("quiz-form"),result=document.getElementById("quiz-result");
+const scoreNumber=document.getElementById("score-number"),scoreMessage=document.getElementById("score-message"),scoreDetail=document.getElementById("score-detail"),progressFill=document.getElementById("progress-fill"),retakeButton=document.getElementById("retake-quiz");
+if(!form||!result||!scoreNumber||!scoreMessage||!scoreDetail||!progressFill||!retakeButton){console.error("Quiz could not start: required element missing.");return;}
+form.addEventListener("submit",function(event){
+event.preventDefault();let score=0,answered=0;
+Object.keys(answers).forEach(function(name){
+const item=answers[name],question=form.querySelector('[data-question="'+name+'"]'),selected=form.querySelector('input[name="'+name+'"]:checked'),feedback=question&&question.querySelector(".quiz-feedback");
+if(!feedback)return;feedback.hidden=false;feedback.className="quiz-feedback";
+if(!selected){feedback.classList.add("unanswered");feedback.textContent="Not answered. Correct answer: "+item.correctText+". "+item.explanation;return;}
+answered++;if(selected.value===item.correct){score++;feedback.classList.add("correct");feedback.textContent="Correct! "+item.explanation;}
+else{feedback.classList.add("incorrect");feedback.textContent="Incorrect. Correct answer: "+item.correctText+". "+item.explanation;}
 });
-result.textContent="Your score: "+score+" out of 5 ("+(score*20)+"%). "+answered+" of 5 questions answered. Review the feedback and try again.";
+const total=Object.keys(answers).length,percent=Math.round(score/total*100);
+scoreNumber.textContent=score+" / "+total;scoreDetail.textContent=percent+"% correct · "+answered+" of "+total+" questions answered.";progressFill.style.width=percent+"%";
+scoreMessage.textContent=score===total?"Excellent! Perfect score.":score>=4?"Great work! You understand this topic very well.":score>=3?"Good effort! Review the explanations and try again.":"Keep practising! Review the lesson and try again.";
+result.style.display="block";
 });
-retake.addEventListener("click",()=>{
-form.reset();
-form.querySelectorAll(".feedback").forEach(item=>{item.textContent="";});
-result.textContent="";
+retakeButton.addEventListener("click",function(){
+form.reset();form.querySelectorAll(".quiz-feedback").forEach(function(feedback){feedback.hidden=true;feedback.textContent="";feedback.className="quiz-feedback";});
+scoreNumber.textContent="0 / 5";scoreMessage.textContent="";scoreDetail.textContent="0% correct · 0 of 5 questions answered.";progressFill.style.width="0%";result.style.display="none";
 });
-}
-const print=document.getElementById("print");
-if(print)print.addEventListener("click",()=>window.print());
+const printButton=document.getElementById("print");
+if(printButton)printButton.addEventListener("click",function(){window.print();});
 })();
